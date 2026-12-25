@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triple Oracle 1,296 — Birth-Date Reading</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --panel: #131a2b;
+      --panel-2: #1a233a;
+      --text: #eef2ff;
+      --muted: #9aa6c7;
+      --neon-cyan: #22d3ee;
+      --neon-pink: #f472b6;
+      --neon-violet: #a78bfa;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(167, 139, 250, 0.16), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+    .tabs, .gender-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    button.tab, button.g-tab {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button.tab.active {
+      color: #071019;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+      border-color: transparent;
+      font-weight: 700;
+    }
+    button.g-tab.active {
+      color: var(--text);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.25);
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="date"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .cta {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #071019;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      cursor: pointer;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--panel-2);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--neon-cyan);
+    }
+    .section { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .section h3 { margin: 0 0 6px; font-size: 1rem; color: var(--neon-violet); }
+    .section p { margin: 0; line-height: 1.65; color: var(--text); }
+    .score { font-size: 2rem; font-weight: 800; color: var(--neon-cyan); }
+    .hidden { display: none; }
+    .note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>TRIPLE ORACLE 1,296</h1>
+      <div class="sub">Kyusei Kigaku × 12 Zodiac × Animal Archetypes (EARTH)</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="reading">Birth Reading</button>
+      <button class="tab" data-tab="compat">Compatibility</button>
+    </div>
+
+    <div id="panel-reading" class="card">
+      <div class="gender-tabs">
+        <button class="g-tab active" data-gender="neutral">All</button>
+        <button class="g-tab" data-gender="male">Male</button>
+        <button class="g-tab" data-gender="female">Female</button>
+      </div>
+      <label for="dob">Select Birth Date</label>
+      <input type="date" id="dob" value="1990-05-15" />
+      <button class="cta" id="btn-read">Reveal Reading</button>
+      <div id="reading-out" class="hidden"></div>
+    </div>
+
+    <div id="panel-compat" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <label for="dob-a">Person A Birth Date</label>
+          <input type="date" id="dob-a" value="1990-05-15" />
+        </div>
+        <div>
+          <label for="dob-b">Person B Birth Date</label>
+          <input type="date" id="dob-b" value="1992-10-22" />
+        </div>
+      </div>
+      <button class="cta" id="btn-compat">Check Compatibility</button>
+      <div id="compat-out" class="hidden"></div>
+    </div>
+
+    <div class="note">1,296 combinations (9 × 12 × 12) • For reflection, direction &amp; entertainment.</div>
+  </div>
+
+  <script>
+    const KYUSEI = [
+      "1 White Water", "2 Black Earth", "3 Jade Wood", "4 Emerald Wood",
+      "5 Center Earth", "6 Metallic Gold", "7 Crimson Metal", "8 Pale Earth", "9 Purple Fire"
+    ];
+    const ZODIAC = [
+      "Capricorn", "Aquarius", "Pisces", "Aries", "Taurus", "Gemini",
+      "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius
