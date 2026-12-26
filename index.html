@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,10 +25,10 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 22px 14px 64px;
-      line-height: 1.75;
+      padding: 22px 14px 60px;
+      line-height: 1.65;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
+    .wrap { max-width: 740px; margin: 0 auto; }
     .top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
     .pill-switch {
       display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
@@ -89,24 +89,23 @@
       background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
     }
     .badge.pink { background: rgba(244, 114, 182, 0.15); border-color: rgba(244, 114, 182, 0.45); }
-    .cards2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    .cards2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .box {
-      background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
     }
-    .box h3 { font-size: 0.74rem; color: var(--cyan); letter-spacing: 0.08em; }
-    .box .name { font-size: 1.15rem; font-weight: 900; margin: 4px 0 10px; }
-    .box .bio { font-size: 0.9rem; color: #e2e8f0; margin-bottom: 10px; }
-    .box p { font-size: 0.86rem; color: #cbd5e1; margin-top: 6px; }
+    .box h3 { font-size: 0.72rem; color: var(--cyan); letter-spacing: 0.08em; }
+    .box .name { font-size: 1.05rem; font-weight: 800; margin: 3px 0 8px; }
+    .box p { font-size: 0.84rem; color: #cbd5e1; margin-top: 4px; }
     .title { text-align: center; font-size: 1.35rem; font-weight: 900; }
     .meta { text-align: center; color: var(--lime); font-size: 0.85rem; margin: 4px 0 14px; }
     .note {
       background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--cyan);
-      border-radius: 0 12px 12px 0; padding: 14px 16px; margin-bottom: 12px;
+      border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 10px;
     }
     .note.lime { border-left-color: var(--lime); }
     .note.pink { border-left-color: var(--pink); }
-    .note h4 { font-size: 0.88rem; margin-bottom: 5px; }
-    .note p { font-size: 0.88rem; color: #cbd5e1; }
+    .note h4 { font-size: 0.86rem; margin-bottom: 3px; }
+    .note p { font-size: 0.86rem; color: #cbd5e1; }
     .score-wrap {
       width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
@@ -135,66 +134,66 @@
   <div class="wrap">
     <div class="top">
       <div class="pill-switch">
-        <button type="button" id="btnJP" class="active" onclick="setLang('JP')">JP</button>
-        <button type="button" id="btnEN" onclick="setLang('EN')">EN</button>
+        <button type="button" id="btnEN" class="active" onclick="setLang('EN')">EN</button>
+        <button type="button" id="btnJP" onclick="setLang('JP')">JP</button>
       </div>
     </div>
 
     <header>
       <div class="tag" id="tTag">2-IN-1 ORIGINAL METHOD</div>
       <h1>DUAL ORACLE</h1>
-      <p class="sub" id="tSub">九星気学 × 西洋12星座で、個人の性格の核心と人生設計を深く読み解く</p>
+      <p class="sub" id="tSub">Built from 1,000+ real readings. Reset your path &amp; skyrocket your luck.</p>
     </header>
 
     <div class="tabs">
-      <button type="button" class="tab active" id="tabP" onclick="setMode('personal')">個人鑑定</button>
-      <button type="button" class="tab" id="tabC" onclick="setMode('compat')">相性占い</button>
+      <button type="button" class="tab active" id="tabP" onclick="setMode('personal')">Personal</button>
+      <button type="button" class="tab" id="tabC" onclick="setMode('compat')">Compatibility</button>
     </div>
 
     <section class="card" id="panelP">
-      <span class="label" id="tBirth1">生年月日を選択</span>
+      <span class="label" id="tBirth1">Select birth date</span>
       <div class="date-grid">
         <select id="pY"></select>
         <select id="pM"></select>
         <select id="pD"></select>
       </div>
 
-      <span class="label" id="tGender1">性別（ニュアンス切替）</span>
+      <span class="label" id="tGender1">Style filter</span>
       <div class="gender-grid" id="pGender">
-        <button type="button" class="gbtn active" data-g="male" onclick="pickGender('p', this)">男性</button>
-        <button type="button" class="gbtn" data-g="female" onclick="pickGender('p', this)">女性</button>
-        <button type="button" class="gbtn" data-g="open" onclick="pickGender('p', this)">指定なし</button>
+        <button type="button" class="gbtn" data-g="male" onclick="pickGender('p', this)">Male</button>
+        <button type="button" class="gbtn" data-g="female" onclick="pickGender('p', this)">Female</button>
+        <button type="button" class="gbtn active" data-g="open" onclick="pickGender('p', this)">Open</button>
       </div>
 
-      <button type="button" class="run-btn" id="tRunP" onclick="runPersonal()">鑑定する</button>
+      <button type="button" class="run-btn" id="tRunP" onclick="runPersonal()">Reveal Reading</button>
     </section>
 
     <section class="card hidden" id="panelC">
-      <span class="label" id="tPersonA">あなたの生年月日</span>
+      <span class="label" id="tPersonA">Your birth date</span>
       <div class="date-grid">
         <select id="aY"></select>
         <select id="aM"></select>
         <select id="aD"></select>
       </div>
       <div class="gender-grid" id="aGender">
-        <button type="button" class="gbtn active" data-g="male" onclick="pickGender('a', this)">男性</button>
-        <button type="button" class="gbtn" data-g="female" onclick="pickGender('a', this)">女性</button>
-        <button type="button" class="gbtn" data-g="open" onclick="pickGender('a', this)">指定なし</button>
+        <button type="button" class="gbtn" data-g="male" onclick="pickGender('a', this)">Male</button>
+        <button type="button" class="gbtn" data-g="female" onclick="pickGender('a', this)">Female</button>
+        <button type="button" class="gbtn active" data-g="open" onclick="pickGender('a', this)">Open</button>
       </div>
 
-      <span class="label" id="tPersonB">お相手の生年月日</span>
+      <span class="label" id="tPersonB">Partner's birth date</span>
       <div class="date-grid">
         <select id="bY"></select>
         <select id="bM"></select>
         <select id="bD"></select>
       </div>
       <div class="gender-grid" id="bGender">
-        <button type="button" class="gbtn" data-g="male" onclick="pickGender('b', this)">男性</button>
-        <button type="button" class="gbtn active" data-g="female" onclick="pickGender('b', this)">女性</button>
-        <button type="button" class="gbtn" data-g="open" onclick="pickGender('b', this)">指定なし</button>
+        <button type="button" class="gbtn" data-g="male" onclick="pickGender('b', this)">Male</button>
+        <button type="button" class="gbtn" data-g="female" onclick="pickGender('b', this)">Female</button>
+        <button type="button" class="gbtn active" data-g="open" onclick="pickGender('b', this)">Open</button>
       </div>
 
-      <button type="button" class="run-btn" id="tRunC" onclick="runCompat()">相性を診断する</button>
+      <button type="button" class="run-btn" id="tRunC" onclick="runCompat()">Check Match</button>
     </section>
 
     <section class="card hidden" id="resP">
@@ -207,7 +206,7 @@
       <div class="note pink"><h4 id="tLov"></h4><p id="pLov"></p></div>
       <div class="foot-actions">
         <span class="status" id="stP"></span>
-        <button type="button" class="copy-btn" id="tCopyP" onclick="copyRes('p')">結果をコピー</button>
+        <button type="button" class="copy-btn" id="tCopyP" onclick="copyRes('p')">Copy Result</button>
       </div>
     </section>
 
@@ -215,7 +214,7 @@
       <div class="score-wrap" id="cRing">
         <div class="score-core">
           <div class="score-val" id="cScore">0%</div>
-          <div class="score-sub">MATCH</div>
+          <div class="score-sub" id="tMatchSub">MATCH</div>
         </div>
       </div>
       <div class="title" id="cTitle"></div>
@@ -225,7 +224,7 @@
       <div class="note pink"><h4 id="tCTip"></h4><p id="cTip"></p></div>
       <div class="foot-actions">
         <span class="status" id="stC"></span>
-        <button type="button" class="copy-btn" id="tCopyC" onclick="copyRes('c')">結果をコピー</button>
+        <button type="button" class="copy-btn" id="tCopyC" onclick="copyRes('c')">Copy Result</button>
       </div>
     </section>
 
@@ -233,247 +232,96 @@
   </div>
 
   <script>
+    var LANG = "EN";
+    var G = { p: "open", a: "open", b: "open" };
+    var LAST_TEXT = { p: "", c: "" };
+
     window.onerror = function (msg) {
       var box = document.getElementById("errBox");
       if (box) {
         box.classList.remove("hidden");
-        box.textContent = "JS Notice: " + msg;
+        box.textContent = (LANG === "JP" ? "エラー通知: " : "JS Notice: ") + msg;
       }
     };
 
-    var LANG = "JP";
-    var G = { p: "male", a: "male", b: "female" };
-    var LAST_TEXT = { p: "", c: "" };
+    var EL_JP = {
+      Water: "水",
+      Earth: "土",
+      Wood: "木",
+      Metal: "金",
+      Fire: "火",
+      Air: "風"
+    };
 
     var TXT = {
-      JP: {
-        tag: "2-IN-1 ORIGINAL METHOD",
-        sub: "九星気学 × 西洋12星座で、個人の性格の核心と人生設計を深く読み解く",
-        tabP: "個人鑑定", tabC: "相性占い",
-        birth1: "生年月日を選択", gender1: "性別（ニュアンス切替）",
-        personA: "あなたの生年月日", personB: "お相手の生年月日",
-        runP: "鑑定する", runC: "相性を診断する",
-        sum: "総合性格＆人生リセットの指針", car: "適職・ワークスタイル・強みの活かし方", lov: "恋愛観・心の距離感・相性の良い相手",
-        cLov: "恋愛・パートナー相性", cWork: "仕事・チーム相性", cTip: "関係を良くするヒント",
-        copy: "結果をコピー", copied: "コピーしました",
-        male: "男性", female: "女性", open: "指定なし",
-        pro: "長所: ", con: "短所: ", rst: "リセットのコツ: "
-      },
       EN: {
         tag: "2-IN-1 ORIGINAL METHOD",
-        sub: "Deep personal character breakdown & life reset through two lenses.",
+        sub: "Built from 1,000+ real readings. Reset your path & skyrocket your luck.",
         tabP: "Personal", tabC: "Compatibility",
         birth1: "Select birth date", gender1: "Style filter",
         personA: "Your birth date", personB: "Partner's birth date",
         runP: "Reveal Reading", runC: "Check Match",
-        sum: "Core Character & Life Reset", car: "Career Fit & Work Style", lov: "Love Style & Best Match",
+        lens1: "LENS 1 · KYUSEI (Inner Core & Life Axis)",
+        lens2: "LENS 2 · ZODIAC (Social Style & Expression Habits)",
+        matchSub: "MATCH",
+        sum: "Direction & Reset", car: "Career Fit", lov: "Love & Best Match",
         cLov: "Love Chemistry", cWork: "Work Synergy", cTip: "Tip Together",
         copy: "Copy Result", copied: "Copied!",
         male: "Male", female: "Female", open: "Open",
-        pro: "Strength: ", con: "Blind spot: ", rst: "Reset tip: "
+        pro: "Strength: ", con: "Blind spot: ",
+        copyTitleP: "DUAL ORACLE",
+        copyTitleC: "DUAL ORACLE MATCH"
+      },
+      JP: {
+        tag: "2つの占術を組み合わせた独自メソッド",
+        sub: "九星気学 × 西洋12星座で、方向性と人生設計を気楽にリセット",
+        tabP: "個人鑑定", tabC: "相性占い",
+        birth1: "生年月日を選択", gender1: "性別（ニュアンス切替）",
+        personA: "あなたの生年月日", personB: "お相手の生年月日",
+        runP: "鑑定する", runC: "相性を診断する",
+        lens1: "レンズ1 · 九星気学（内面・人生の軸）",
+        lens2: "レンズ2 · 西洋12星座（対人スタイル・表現の癖）",
+        matchSub: "相性度",
+        sum: "方向性・人生リセット", car: "適職・ワークスタイル", lov: "恋愛観・相性の良いタイプ",
+        cLov: "恋愛・パートナー相性", cWork: "仕事・チーム相性", cTip: "関係を良くするヒント",
+        copy: "結果をコピー", copied: "コピーしました",
+        male: "男性", female: "女性", open: "指定なし",
+        pro: "長所: ", con: "短所: ",
+        copyTitleP: "DUAL ORACLE（個人鑑定）",
+        copyTitleC: "DUAL ORACLE（相性占い）"
       }
     };
 
     var KYUSEI = {
-      1: {
-        jp: "一白水星", en: "1 White Water", el: "Water",
-        bioJP: "表向きは穏やかで物腰が柔らかく見えますが、内側では驚くほど冷静に状況と人の本音を見抜いているタイプです。無理に前に出て主張するより、流れを読んで裏方から全体を動かすときに真価を発揮します。",
-        bioEN: "Calm and adaptable on the surface, yet deeply observant underneath. You read rooms and motives quietly and shine most when steering momentum behind the scenes.",
-        proJP: "柔軟な知性、深い洞察力、逆境での粘り強さ、秘密を守れる誠実さ。",
-        conJP: "考えすぎて抱え込みやすく、心を許すまでに時間がかかり孤立しやすい。",
-        rstJP: "一人で抱え込む前に、信頼できる1人に「結論じゃなく今のモヤモヤ」をそのまま話すこと。",
-        proEN: "Flexible intellect, sharp intuition, resilience under pressure.",
-        conEN: "Overthinking, bottling emotions, taking too long to open up.",
-        rstEN: "Share raw feelings with one trusted person before trying to solve everything alone.",
-        carJP: "企画・リサーチ・IT・カウンセリング・分析・コンサルティング。自分のペースで検証できる環境が合います。",
-        carEN: "Strategy, research, IT, counseling, analytics—roles with room to think.",
-        lovJP: "言葉数よりも空気感や安心感を重視。弱音を見せられる相手と深く長く続きます。",
-        lovEN: "Values emotional safety over loud romance; bonds deeply with honest listeners."
-      },
-      2: {
-        jp: "二黒土星", en: "2 Black Earth", el: "Earth",
-        bioJP: "コツコツと土台を固める現実主義者で、周囲の人が気づかない細かなフォローを自然に行える人です。派手さはないものの「この人がいると場が落ち着く」という圧倒的な信頼感を積み上げます。",
-        bioEN: "Grounded, patient, and quietly indispensable. You notice small details others miss and build trust through steady follow-through rather than flashiness.",
-        proJP: "継続力、包容力、育成力、現場感覚、長期的な信用を築く力。",
-        conJP: "慎重すぎて決断を先延ばしにしたり、自分の欲求を後回しにして疲れやすい。",
-        rstJP: "「誰かのため」を1つ減らし、自分の体調や休みたい気持ちを最優先する時間を作ること。",
-        proEN: "Consistency, warmth, mentorship, practical reliability.",
-        conEN: "Hesitation, over-accommodating, neglecting your own needs.",
-        rstEN: "Drop one obligation to others and protect your rest first.",
-        carJP: "マネジメント・教育・総務・医療福祉・不動産。チームを支え育てるポジションで力を発揮します。",
-        carEN: "Operations, education, care, real estate, team support.",
-        lovJP: "派手な駆け引きより、毎日の生活や価値観が合う安定感を求めます。",
-        lovEN: "Prefers steady routines, shared values, and dependable affection."
-      },
-      3: {
-        jp: "三碧木星", en: "3 Jade Wood", el: "Wood",
-        bioJP: "雷や朝日のようなスピード感を持つチャレンジャー。思いついた瞬間に動きたくなる性格で、停滞した空気を壊して新しい風を吹かせます。裏表が少なく、喜怒哀楽がわかりやすいのも魅力です。",
-        bioEN: "Fast-moving and electric. You break stagnation with fresh momentum and wear your energy openly, bringing life into stalled rooms.",
-        proJP: "瞬発力、企画の着想力、行動スピード、若々しい発信力。",
-        conJP: "熱しやすく冷めやすい面があり、言葉がストレートすぎて摩擦を生むことがある。",
-        rstJP: "「やり切る」より「最初の着火」を強みと割り切り、仕上げは得意な人に任せること。",
-        proEN: "Speed, spark, bold initiative, direct expression.",
-        conEN: "Impatience, blunt phrasing, losing steam on long follow-through.",
-        rstEN: "Own the launch and hand off routine finishing to detail-oriented allies.",
-        carJP: "広報・SNS発信・メディア・スタートアップ・営業。変化の速い現場ほど輝きます。",
-        carEN: "PR, content, media, startups, fast-paced sales.",
-        lovJP: "テンポの良さと刺激が大事。束縛されるより、一緒に新しい体験を楽しめる相手が◎。",
-        lovEN: "Needs banter, momentum, and shared adventures without heavy control."
-      },
-      4: {
-        jp: "四緑木星", en: "4 Green Wood", el: "Wood",
-        bioJP: "風のように人と人をつなぐ調整役。相手の立場を汲み取る力が高く、初対面でも自然に打ち解けられます。波風を立てない優しさがある反面、自分の本音を飲み込んでしまうことがあります。",
-        bioEN: "A natural bridge-builder who reads social currents effortlessly. Kind and diplomatic, though prone to swallowing your own preferences to keep peace.",
-        proJP: "調和力、対話力、人脈を育てる力、信用とご縁を引き寄せるセンス。",
-        conJP: "八方美人に見られやすく、優柔不断になったり気疲れを溜めやすい。",
-        rstJP: "「全部にいい顔」をやめ、本当に大切にしたい関係や予定に絞ること。",
-        proEN: "Diplomacy, warmth, networking, social grace.",
-        conEN: "Indecision, people-pleasing, emotional drain.",
-        rstEN: "Curate your circle and say no earlier to protect your bandwidth.",
-        carJP: "営業・PR・貿易・コミュニティ運営・接客。信頼関係が成果に直結する仕事に適性があります。",
-        carEN: "Sales, partnerships, community leads, client relations.",
-        lovJP: "会話の心地よさと尊重し合える距離感を重視。無理なく自然体でいられる相手が合います。",
-        lovEN: "Thrives on easy dialogue, mutual respect, and low-drama affection."
-      },
-      5: {
-        jp: "五黄土星", en: "5 Yellow Earth", el: "Earth",
-        bioJP: "帝王・中心の星を持つ強烈な個性派。意識していなくても場の空気を支配する存在感があり、ゼロから何かを立ち上げたり立て直したりする力に長けています。内面は意外と繊細で孤独も知っています。",
-        bioEN: "A centerpiece personality with natural gravity. Built to rebuild from scratch and command rooms, even when you privately feel solitary.",
-        proJP: "圧倒的統率力、再生力、覚悟の強さ、人を惹きつけるカリスマ性。",
-        conJP: "基準が厳しすぎて頑固に見られたり、周囲に弱音を吐けず抱え込みやすい。",
-        rstJP: "「自分が全部背負わなくていい」と声に出し、権限や感情を少しずつ手放すこと。",
-        proEN: "Commanding presence, turnaround grit, conviction.",
-        conEN: "Rigidity, intimidating standards, carrying too much alone.",
-        rstEN: "Delegate openly and let others contribute without policing every step.",
-        carJP: "起業・経営・プロジェクト総括・再建案件。裁量の大きい環境で最大出力になります。",
-        carEN: "Founding, executive leadership, turnaround and flagship projects.",
-        lovJP: "中途半端な関係より、覚悟と敬意を交わせる深いパートナーシップを求めます。",
-        lovEN: "Wants depth, loyalty, and an equal who respects your inner fire."
-      },
-      6: {
-        jp: "六白金星", en: "6 White Metal", el: "Metal",
-        bioJP: "高い理想と誇りを持つストイックな実力者。筋の通らないことや不誠実な態度には敏感で、自分自身にも厳しい基準を課します。責任感が強いぶん、完璧を求めすぎて肩が凝りやすいタイプです。",
-        bioEN: "Principled, proud, and driven by high standards. You spot shortcuts immediately and hold yourself to strict discipline, sometimes at the cost of ease.",
-        proJP: "品格、決断力、責任感、本質を見抜く目、プロ意識。",
-        conJP: "完璧主義、妥協しにくさ、他人にも厳しくなりやすい点。",
-        rstJP: "「70点でも前に進めばOK」と決め、予定に余白とオフの日を強制確保すること。",
-        proEN: "Integrity, decisiveness, standards, executive poise.",
-        conEN: "Perfectionism, low tolerance for sloppiness, overwork.",
-        rstEN: "Aim for good-enough momentum and schedule true offline recovery.",
-        carJP: "金融・法務・管理職・ディレクション・専門技術。品質と信頼が問われる分野で光ります。",
-        carEN: "Finance, law, leadership, creative direction, specialized craft.",
-        lovJP: "尊敬し合える関係が土台。甘え下手な面があるので、素直な感謝を言葉にすると絆が深まります。",
-        lovEN: "Built on mutual respect; speaking small gratitude softens your armor."
-      },
-      7: {
-        jp: "七赤金星", en: "7 Red Metal", el: "Metal",
-        bioJP: "華やかさとユーモアをまとった魅力の持ち主。人の心をほぐす言葉選びや美的センスに優れ、自然とチャンスや人が集まります。楽しいことには一直線な反面、飽きや散財には注意が必要です。",
-        bioEN: "Charming, witty, and tuned into aesthetics. You disarm rooms easily and attract opportunities, though boredom and impulse can pull you off track.",
-        proJP: "表現力、会話センス、美的感覚、社交性、チャンスを掴む軽やかさ。",
-        conJP: "飽きっぽさ、楽観しすぎ、言葉が軽く受け取られることがある点。",
-        rstJP: "「楽しい」だけでなく「残る仕組み」を1つだけ決め、お金と時間の使い道を見える化すること。",
-        proEN: "Wit, taste, magnetism, effortless social flow.",
-        conEN: "Restlessness, impulsive spending, coming across too casual.",
-        rstEN: "Pair your fun instincts with one simple habit that compounds over time.",
-        carJP: "ファッション・美容・飲食・企画・広報・クリエイティブ。感性を活かせる現場が◎。",
-        carEN: "Fashion, beauty, hospitality, brand storytelling, creative sales.",
-        lovJP: "ときめきと会話の楽しさが不可欠。マンネリを防ぐ工夫ができる相手と長続きします。",
-        lovEN: "Needs spark, humor, and fresh experiences to stay engaged."
-      },
-      8: {
-        jp: "八白土星", en: "8 White Earth", el: "Earth",
-        bioJP: "山のようにどっしりとした芯を持ち、人生の節目や転換点で大きな飛躍を起こす星。普段は静かに見えても、決めたときの集中力と粘りは群を抜いています。変化の途中で迷いやすい面もあります。",
-        bioEN: "Grounded like a mountain and built for major pivots. Quiet until committed, with remarkable endurance through life transitions.",
-        proJP: "変革力、粘り強さ、蓄財・資産形成のセンス、揺るがない芯。",
-        conJP: "頑固さ、切り替えの遅さ、孤軍奮闘しやすい傾向。",
-        rstJP: "「今のやり方が合っていないかも」と感じたら、全部壊さず一部だけ実験的に変えること。",
-        proEN: "Pivot strength, endurance, wealth-building instinct, resolve.",
-        conEN: "Stubbornness, slow transitions, going solo too long.",
-        rstEN: "Test small changes before making all-or-nothing reversals.",
-        carJP: "不動産・資産運用・建築・キャリア支援・事業承継。積み上げと再設計に強いタイプです。",
-        carEN: "Real estate, wealth strategy, architecture, career reinvention.",
-        lovJP: "誠実さと将来設計の一致を重視。時間をかけて信頼を育てるほど深い愛になります。",
-        lovEN: "Values loyalty and aligned futures; trust deepens steadily over time."
-      },
-      9: {
-        jp: "九紫火星", en: "9 Purple Fire", el: "Fire",
-        bioJP: "直感と美意識が冴えわたる表現者タイプ。本質やトレンドを瞬時に嗅ぎ分け、人の心を動かす言葉やビジュアルを生み出せます。感情のON/OFFがはっきりしており、燃え尽きには気をつけたい星です。",
-        bioEN: "Sharp-eyed, expressive, and quick to spot what's next. You inspire attention naturally, though high voltage can lead to sudden burnout.",
-        proJP: "直感力、先見性、華やかさ、決断の速さ、ブランディング力。",
-        conJP: "感情の起伏、短気さ、やりすぎて急にガス欠になる点。",
-        rstJP: "情報と予定を断捨離し、光や音や人混みから離れる「静かな時間」を意図的に作ること。",
-        proEN: "Intuition, foresight, charisma, branding instinct.",
-        conEN: "Mood swings, impatience, sudden energy crashes.",
-        rstEN: "Cut noise and screen time to recharge before burnout hits.",
-        carJP: "ブランディング・デザイン・アート・講師・美容・発信業。個性がそのまま価値になります。",
-        carEN: "Branding, design, art, coaching, beauty, media.",
-        lovJP: "知性と情熱の両方を求めます。束縛しすぎず、お互いの世界観を尊重できる相手が◎。",
-        lovEN: "Craves mental spark and passion with room for individual identity."
-      }
+      1: { jp: "一白水星", en: "1 White Water", el: "Water", proJP: "柔軟な知性と深い洞察力。", conJP: "考えすぎて抱え込みやすい。", proEN: "Flexible intuition.", conEN: "Can overthink.", carJP: "企画・リサーチ・IT・相談業", carEN: "Strategy, research, IT", lovJP: "本音で話せる落ち着いた相手と好相性。", lovEN: "Clicks with calm, honest partners." },
+      2: { jp: "二黒土星", en: "2 Black Earth", el: "Earth", proJP: "堅実な継続力と包容力。", conJP: "慎重すぎて迷いやすい。", proEN: "Steady warmth.", conEN: "Overly cautious.", carJP: "管理・教育・総務・不動産", carEN: "Ops, education, real estate", lovJP: "誠実で日常を大切にできる相手が◎。", lovEN: "Best with steady, caring partners." },
+      3: { jp: "三碧木星", en: "3 Jade Wood", el: "Wood", proJP: "スピードと発想力が抜群。", conJP: "熱しやすく冷めやすい。", proEN: "Fast innovator.", conEN: "Impatient.", carJP: "広報・SNS・メディア・企画", carEN: "Media, PR, content", lovJP: "テンポが合い、挑戦を応援し合える相手。", lovEN: "Thrives with upbeat, active matches." },
+      4: { jp: "四緑木星", en: "4 Green Wood", el: "Wood", proJP: "調和力と人縁を活かす力。", conJP: "周囲に合わせすぎる。", proEN: "Natural connector.", conEN: "People-pleasing.", carJP: "営業・PR・コミュニティ運営", carEN: "Sales, PR, community", lovJP: "自然体でいられて距離感が心地よい相手。", lovEN: "Matches with easygoing communicators." },
+      5: { jp: "五黄土星", en: "5 Yellow Earth", el: "Earth", proJP: "統率力と突破力。", conJP: "頑固に見えやすい。", proEN: "Strong leader.", conEN: "Too intense.", carJP: "起業・経営・プロジェクト主導", carEN: "Founder, executive", lovJP: "芯がありつつ対等に支え合える相手。", lovEN: "Strong bond with grounded equals." },
+      6: { jp: "六白金星", en: "6 White Metal", el: "Metal", proJP: "誠実さと品格。", conJP: "完璧主義で自分に厳しい。", proEN: "High standards.", conEN: "Perfectionist.", carJP: "金融・法務・管理職・専門職", carEN: "Finance, law, leads", lovJP: "尊敬し合えて自立した相手と好相性。", lovEN: "Best with respectful, independent types." },
+      7: { jp: "七赤金星", en: "7 Red Metal", el: "Metal", proJP: "センスと愛嬌。", conJP: "飽きっぽさや衝動買いに注意。", proEN: "Stylish charm.", conEN: "Restless.", carJP: "美容・接客・企画・クリエイティブ", carEN: "Beauty, hospitality", lovJP: "一緒に笑えて感性が合う相手が◎。", lovEN: "Clicks with fun, stylish partners." },
+      8: { jp: "八白土星", en: "8 White Earth", el: "Earth", proJP: "芯の強さと粘り強さ。", conJP: "切替に時間がかかる。", proEN: "Resilient pivot.", conEN: "Slow to shift.", carJP: "不動産・資産形成・キャリア変革", carEN: "Real estate, resets", lovJP: "時間をかけて信頼を育てられる相手。", lovEN: "Grows with patient, loyal partners." },
+      9: { jp: "九紫火星", en: "9 Purple Fire", el: "Fire", proJP: "直感と表現力。", conJP: "感情の波や燃え尽きに注意。", proEN: "Magnetic spark.", conEN: "Burnout risk.", carJP: "デザイン・発信・講師・ブランディング", carEN: "Branding, art, coaching", lovJP: "情熱を面白がってくれる相手と◎。", lovEN: "Best with curious, inspiring partners." }
     };
 
     var ZODIAC = [
-      { jp: "山羊座", en: "Capricorn", el: "Earth", s: [12,22], e: [1,19],
-        bioJP: "現実を動かす責任感と計画性の塊。短期的な盛り上がりより、数年後に笑っていられる結果を重視します。",
-        bioEN: "Built for real-world results and long horizons. You care more about where things stand years from now than fleeting hype.",
-        proJP: "計画力、自制心、社会的信用、逆算して動く力。", conJP: "真面目すぎて力を抜くのが下手、弱音を隠しすぎる。",
-        proEN: "Discipline, foresight, reliability.", conEN: "Hard to unwind, hides vulnerability." },
-      { jp: "水瓶座", en: "Aquarius", el: "Air", s: [1,20], e: [2,18],
-        bioJP: "既存の枠を客観視する未来志向の個人主義者。同調圧力に流されず、自分なりの正義やルールを大切にします。",
-        bioEN: "Future-minded and independent. You step outside herd mentality and value fairness, originality, and mental space.",
-        proJP: "独創性、客観性、フラットな対人感覚、発想の自由さ。", conJP: "クールに見られやすく、感情の共有が後回しになりがち。",
-        proEN: "Originality, detachment, fairness.", conEN: "Can seem distant when processing feelings." },
-      { jp: "魚座", en: "Pisces", el: "Water", s: [2,19], e: [3,20],
-        bioJP: "空気や感情をスポンジのように受け取る共感者。言葉にならないニュアンスを汲み取り、物語や癒やしを生みます。",
-        bioEN: "Deeply empathetic and imaginative. You absorb subtle moods effortlessly and bring warmth and intuition to others.",
-        proJP: "共感力、芸術性、順応力、人の痛みに寄り添う優しさ。", conJP: "境界線が曖昧になりやすく、他人の問題まで背負い込む。",
-        proEN: "Empathy, imagination, adaptability.", conEN: "Porous boundaries, absorbs others' stress." },
-      { jp: "牡羊座", en: "Aries", el: "Fire", s: [3,21], e: [4,19],
-        bioJP: "迷うより先に身体が動く開拓者。裏表のないストレートさと勝負強さで、停滞した状況を切り開きます。",
-        bioEN: "A fearless starter who learns by moving. Direct, honest, and energized by fresh challenges.",
-        proJP: "突破力、正直さ、決断の速さ、前向きなエネルギー。", conJP: "せっかち、細かい詰めが甘い、勝ち負けに熱くなりやすい。",
-        proEN: "Momentum, honesty, courage.", conEN: "Impatient, skips fine print." },
-      { jp: "牡牛座", en: "Taurus", el: "Earth", s: [4,20], e: [5,20],
-        bioJP: "五感と心地よさを大切にするマイペース職人。納得できるものを選び抜き、一度築いたものを長く守ります。",
-        bioEN: "Sensory, steady, and selective. You invest in quality, comfort, and relationships built to last.",
-        proJP: "持続力、審美眼、安定感、ブレない価値基準。", conJP: "変化への抵抗、腰の重さ、意地を張ってしまう面。",
-        proEN: "Staying power, taste, loyalty.", conEN: "Slow to pivot, stubborn under pressure." },
-      { jp: "双子座", en: "Gemini", el: "Air", s: [5,21], e: [6,21],
-        bioJP: "情報と会話をつなぐ編集者タイプ。好奇心のアンテナが広く、異なる世界同士を軽やかに結びつけます。",
-        bioEN: "Curious, quick, and mentally agile. You connect ideas, people, and trends faster than almost anyone.",
-        proJP: "情報収集力、トーク力、応用力、軽快なフットワーク。", conJP: "集中が分散しやすい、本音を冗談で包んでしまう。",
-        proEN: "Versatility, wit, pattern recognition.", conEN: "Scattered focus, deflects with humor." },
-      { jp: "蟹座", en: "Cancer", el: "Water", s: [6,22], e: [7,22],
-        bioJP: "「守るべき居場所」を最優先する愛情深い人。身内や仲間には驚くほど尽くし、直感で危険を察知します。",
-        bioEN: "Protective, intuitive, and fiercely loyal to your inner circle. Emotional safety fuels everything you do.",
-        proJP: "面倒見の良さ、直感、記憶力、深い愛情。", conJP: "警戒心の強さ、気分の波、傷つくと殻にこもる点。",
-        proEN: "Care, intuition, devotion.", conEN: "Defensive moods, withdraws when hurt." },
-      { jp: "獅子座", en: "Leo", el: "Fire", s: [7,23], e: [8,22],
-        bioJP: "自己表現と温かさで周囲を照らす主役気質。堂々とした佇まいと面倒見の良さで、人を鼓舞する力があります。",
-        bioEN: "Warm, expressive, and naturally inspiring. You lead through generosity, presence, and creative pride.",
-        proJP: "表現力、寛容さ、堂々とした魅力、鼓舞する力。", conJP: "プライドが邪魔をする、認められないと一気に冷める。",
-        proEN: "Charisma, generosity, confidence.", conEN: "Pride blocks asking for help." },
-      { jp: "乙女座", en: "Virgo", el: "Earth", s: [8,23], e: [9,22],
-        bioJP: "精度と実用性を磨くリアリスト。散らかった情報や課題を整理し、誰もが見落としがちな穴を塞ぎます。",
-        bioEN: "Sharp, practical, and exacting. You bring order to chaos and spot flaws before they become crises.",
-        proJP: "分析力、実務能力、誠実さ、改善していく力。", conJP: "自己批判が強い、完璧を求めて疲弊しやすい。",
-        proEN: "Precision, service, discernment.", conEN: "Self-criticism, over-analyzing." },
-      { jp: "天秤座", en: "Libra", el: "Air", s: [9,23], e: [10,23],
-        bioJP: "美意識とバランス感覚に優れた社交家。対立を和らげ、場の空気をスマートに整えるセンスがあります。",
-        bioEN: "Diplomatic, stylish, and attuned to harmony. You read social balance instinctively and keep interactions smooth.",
-        proJP: "協調性、美的センス、客観的交渉力、洗練された距離感。", conJP: "決断を迷いやすい、本音を抑えて疲れることがある。",
-        proEN: "Grace, fairness, aesthetic sense.", conEN: "Indecision, over-accommodating." },
-      { jp: "蠍座", en: "Scorpio", el: "Water", s: [10,24], e: [11,22],
-        bioJP: "浅い付き合いより深い納得を選ぶ集中型。表面の裏にある動機や本質を見抜き、一度決めた相手には徹底的です。",
-        bioEN: "Intense, perceptive, and all-or-nothing. You look past surfaces and commit deeply once trust is earned.",
-        proJP: "集中力、洞察力、一途さ、困難を乗り越える芯。", conJP: "疑い深さ、執着、手放すときの痛みが大きい点。",
-        proEN: "Depth, loyalty, psychological radar.", conEN: "Secrecy, grudges, hard to let go." },
-      { jp: "射手座", en: "Sagittarius", el: "Fire", s: [11,23], e: [12,21],
-        bioJP: "まだ見ぬ景色と可能性を追う旅人タイプ。枠に閉じ込められるのを嫌い、楽観とユーモアで壁を飛び越えます。",
-        bioEN: "Optimistic, candid, and driven by meaning. You resist cages and turn setbacks into stories.",
-        proJP: "楽観力、行動範囲の広さ、率直さ、ビジョンを描く力。", conJP: "飽きやすさ、細部の管理不足、約束を広げすぎる点。",
-        proEN: "Vision, candor, adaptability.", conEN: "Restlessness, over-promising." }
+      { jp: "山羊座", en: "Capricorn", el: "Earth", s: [12,22], e: [1,19], proJP: "着実な実行力。", conJP: "休みにくい。", proEN: "Disciplined.", conEN: "Hard to unwind." },
+      { jp: "水瓶座", en: "Aquarius", el: "Air", s: [1,20], e: [2,18], proJP: "独創性と客観性。", conJP: "本音が見えにくい。", proEN: "Original.", conEN: "Detached." },
+      { jp: "魚座", en: "Pisces", el: "Water", s: [2,19], e: [3,20], proJP: "共感力と想像力。", conJP: "流されやすい。", proEN: "Empathetic.", conEN: "Loose boundaries." },
+      { jp: "牡羊座", en: "Aries", el: "Fire", s: [3,21], e: [4,19], proJP: "即行動の突破力。", conJP: "急ぎがち。", proEN: "Bold starter.", conEN: "Rushes ahead." },
+      { jp: "牡牛座", en: "Taurus", el: "Earth", s: [4,20], e: [5,20], proJP: "安定感と審美眼。", conJP: "腰が重い。", proEN: "Grounded.", conEN: "Stubborn." },
+      { jp: "双子座", en: "Gemini", el: "Air", s: [5,21], e: [6,21], proJP: "情報感度と軽快さ。", conJP: "分散しやすい。", proEN: "Quick-witted.", conEN: "Scattered." },
+      { jp: "蟹座", en: "Cancer", el: "Water", s: [6,22], e: [7,22], proJP: "愛情と直感。", conJP: "警戒心が強い。", proEN: "Protective.", conEN: "Guarded." },
+      { jp: "獅子座", en: "Leo", el: "Fire", s: [7,23], e: [8,22], proJP: "存在感と華やかさ。", conJP: "頼りにくい。", proEN: "Confident.", conEN: "Proud." },
+      { jp: "乙女座", en: "Virgo", el: "Earth", s: [8,23], e: [9,22], proJP: "分析と整理力。", conJP: "細部が気になる。", proEN: "Precise.", conEN: "Over-analyzes." },
+      { jp: "天秤座", en: "Libra", el: "Air", s: [9,23], e: [10,23], proJP: "社交バランス。", conJP: "決めづらい。", proEN: "Balanced.", conEN: "Indecisive." },
+      { jp: "蠍座", en: "Scorpio", el: "Water", s: [10,24], e: [11,22], proJP: "集中と一途さ。", conJP: "抱え込む。", proEN: "Magnetic.", conEN: "Clingy." },
+      { jp: "射手座", en: "Sagittarius", el: "Fire", s: [11,23], e: [12,21], proJP: "冒険心と理想。", conJP: "単調が苦手。", proEN: "Explorer.", conEN: "Restless." }
     ];
+
+    function fmtEl(el) {
+      return LANG === "JP" ? (EL_JP[el] || el) : el;
+    }
 
     function fillDate(yId, mId, dId, dy, dm, dd) {
       var yEl = document.getElementById(yId), mEl = document.getElementById(mId), dEl = document.getElementById(dId);
@@ -510,8 +358,9 @@
     function setLang(lang) {
       LANG = lang;
       var t = TXT[lang];
-      document.getElementById("btnJP").className = lang === "JP" ? "active" : "";
+      document.documentElement.lang = lang === "JP" ? "ja" : "en";
       document.getElementById("btnEN").className = lang === "EN" ? "active" : "";
+      document.getElementById("btnJP").className = lang === "JP" ? "active" : "";
       document.getElementById("tTag").textContent = t.tag;
       document.getElementById("tSub").textContent = t.sub;
       document.getElementById("tabP").textContent = t.tabP;
@@ -522,6 +371,7 @@
       document.getElementById("tPersonB").textContent = t.personB;
       document.getElementById("tRunP").textContent = t.runP;
       document.getElementById("tRunC").textContent = t.runC;
+      document.getElementById("tMatchSub").textContent = t.matchSub;
       document.getElementById("tSum").textContent = t.sum;
       document.getElementById("tCar").textContent = t.car;
       document.getElementById("tLov").textContent = t.lov;
@@ -570,44 +420,22 @@
         '<span class="badge">' + (jp ? k.jp : k.en) + '</span>' +
         '<span class="badge pink">' + (jp ? z.jp : z.en) + '</span>';
       document.getElementById("pTitle").textContent = jp ? (k.jp + " × " + z.jp) : (k.en + " × " + z.en);
-      document.getElementById("pMeta").textContent = k.el + " / " + z.el + " · " + t[G.p];
+      document.getElementById("pMeta").textContent = fmtEl(k.el) + " / " + fmtEl(z.el) + " · " + t[G.p];
 
       document.getElementById("pCards").innerHTML =
-        '<div class="box">' +
-          '<h3>LENS 1 · 九星気学（内面・人生の軸）</h3>' +
-          '<div class="name">' + (jp ? k.jp : k.en) + '</div>' +
-          '<div class="bio">' + (jp ? k.bioJP : k.bioEN) + '</div>' +
-          '<p><strong>' + t.pro + '</strong>' + (jp ? k.proJP : k.proEN) + '</p>' +
-          '<p><strong>' + t.con + '</strong>' + (jp ? k.conJP : k.conEN) + '</p>' +
-          '<p><strong>' + t.rst + '</strong>' + (jp ? k.rstJP : k.rstEN) + '</p>' +
-        '</div>' +
-        '<div class="box">' +
-          '<h3>LENS 2 · 西洋12星座（対人スタイル・表現のクセ）</h3>' +
-          '<div class="name">' + (jp ? z.jp : z.en) + '</div>' +
-          '<div class="bio">' + (jp ? z.bioJP : z.bioEN) + '</div>' +
-          '<p><strong>' + t.pro + '</strong>' + (jp ? z.proJP : z.proEN) + '</p>' +
-          '<p><strong>' + t.con + '</strong>' + (jp ? z.conJP : z.conEN) + '</p>' +
-        '</div>';
-
-      var gLineJP = G.p === "male"
-        ? "男性ニュアンスとしては、無理に強く見せようとせず「納得できる選択」を積み重ねるほど周囲の信頼が厚くなります。"
-        : G.p === "female"
-        ? "女性ニュアンスとしては、気遣いで自分の心をすり減らす前に、心地よい境界線を引くことで運気が一気に整います。"
-        : "自分のペースと感覚を基準にすることで、性別や役割の枠を超えた魅力が引き立ちます。";
-      var gLineEN = G.p === "male"
-        ? "In a masculine framing, steady follow-through earns deeper respect than trying to look invincible."
-        : G.p === "female"
-        ? "In a feminine framing, protecting clear boundaries before over-giving keeps your energy high."
-        : "Leading with your own rhythm lets your character stand out naturally.";
+        '<div class="box"><h3>' + t.lens1 + '</h3><div class="name">' + (jp ? k.jp : k.en) + '</div><p>' + t.pro + (jp ? k.proJP : k.proEN) + '</p><p>' + t.con + (jp ? k.conJP : k.conEN) + '</p></div>' +
+        '<div class="box"><h3>' + t.lens2 + '</h3><div class="name">' + (jp ? z.jp : z.en) + '</div><p>' + t.pro + (jp ? z.proJP : z.proEN) + '</p><p>' + t.con + (jp ? z.conJP : z.conEN) + '</p></div>';
 
       var sumText = jp
-        ? (k.jp + "の深い軸と、" + z.jp + "の対人スタイルが重なることで、「普段は落ち着いているのに、ここぞというときは独自の色が出る」性格になっています。" + gLineJP + " " + k.rstJP)
-        : (k.en + " paired with " + z.en + " creates a distinctive rhythm between inner depth and outward style. " + gLineEN + " " + k.rstEN);
+        ? (k.jp + "の軸と" + z.jp + "の表現力が重なるタイプ。まずは無理な我慢を1つ減らし、環境を整えると流れが軽くなります。")
+        : ("Your " + k.en + " core and " + z.en + " expression click best when you drop one heavy habit and reset your routine.");
+      var carText = jp ? k.carJP : k.carEN;
+      var lovText = jp ? k.lovJP : k.lovEN;
 
       document.getElementById("pSum").textContent = sumText;
-      document.getElementById("pCar").textContent = jp ? k.carJP : k.carEN;
-      document.getElementById("pLov").textContent = jp ? k.lovJP : k.lovEN;
-      LAST_TEXT.p = "DUAL ORACLE\n" + document.getElementById("pTitle").textContent + "\n\n" + sumText + "\n\n" + (jp ? k.carJP : k.carEN) + "\n" + (jp ? k.lovJP : k.lovEN);
+      document.getElementById("pCar").textContent = carText;
+      document.getElementById("pLov").textContent = lovText;
+      LAST_TEXT.p = t.copyTitleP + "\n" + document.getElementById("pTitle").textContent + "\n" + sumText + "\n" + carText;
       document.getElementById("resP").className = "card";
     }
 
@@ -616,7 +444,7 @@
       var by = Number(document.getElementById("bY").value), bm = Number(document.getElementById("bM").value), bd = Number(document.getElementById("bD").value);
       var ak = calcKyusei(ay, am, ad), bk = calcKyusei(by, bm, bd);
       var az = calcZodiac(am, ad), bz = calcZodiac(bm, bd);
-      var jp = LANG === "JP";
+      var t = TXT[LANG], jp = LANG === "JP";
 
       var score = 74;
       if (KYUSEI[ak].el === KYUSEI[bk].el) score += 10;
@@ -632,13 +460,13 @@
       document.getElementById("cTitle").textContent = jp
         ? (KYUSEI[ak].jp + "・" + az.jp + " × " + KYUSEI[bk].jp + "・" + bz.jp)
         : (KYUSEI[ak].en + " · " + az.en + " × " + KYUSEI[bk].en + " · " + bz.en);
-      document.getElementById("cMeta").textContent = az.el + " × " + bz.el;
+      document.getElementById("cMeta").textContent = fmtEl(az.el) + " × " + fmtEl(bz.el);
       document.getElementById("cLov").textContent = jp ? (KYUSEI[ak].lovJP + " " + KYUSEI[bk].lovJP) : (KYUSEI[ak].lovEN + " " + KYUSEI[bk].lovEN);
       document.getElementById("cWork").textContent = jp ? (KYUSEI[ak].carJP + " / " + KYUSEI[bk].carJP) : (KYUSEI[ak].carEN + " / " + KYUSEI[bk].carEN);
       document.getElementById("cTip").textContent = jp
         ? "決断のスピードや連絡頻度が違うときは、優劣ではなくスタイルの差として受け止めると長続きします。"
         : "Treat differences in pace and check-ins as style contrast rather than friction.";
-      LAST_TEXT.c = "DUAL ORACLE MATCH\n" + score + "% " + document.getElementById("cTitle").textContent;
+      LAST_TEXT.c = t.copyTitleC + "\n" + score + "% " + document.getElementById("cTitle").textContent;
       document.getElementById("resC").className = "card";
     }
 
