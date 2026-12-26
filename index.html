@@ -6,496 +6,498 @@
   <title>TRIPLE ORACLE | 3-in-1 Reset</title>
   <style>
     :root {
-      --bg-base: #0b1020;
-      --bg-card: rgba(17, 24, 48, 0.88);
-      --border-soft: rgba(255, 255, 255, 0.14);
+      --bg: #090e1c;
+      --panel: #121a33;
+      --panel-2: #0d1326;
+      --line: rgba(255, 255, 255, 0.14);
       --cyan: #22d3ee;
-      --magenta: #f472b6;
+      --pink: #f472b6;
       --lime: #a3e635;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background:
-        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(244, 114, 182, 0.16), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(163, 230, 53, 0.12), transparent 40%),
-        var(--bg-base);
-      color: var(--text-main);
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.2), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(244, 114, 182, 0.18), transparent 36%),
+        var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding: 24px 14px 60px;
+      padding: 22px 14px 60px;
       line-height: 1.65;
     }
-    .container { max-width: 760px; margin: 0 auto; }
-    .topbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-    .lang-toggle {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 4px;
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .pill-switch {
+      display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line);
     }
-    .lang-btn {
-      border: none; background: transparent; color: var(--text-muted);
-      font-size: 0.78rem; font-weight: 700; padding: 6px 14px;
-      border-radius: 999px; cursor: pointer;
+    .pill-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      font-weight: 800; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; cursor: pointer;
     }
-    .lang-btn.active { background: linear-gradient(135deg, var(--cyan), #38bdf8); color: #06101f; }
-    header { text-align: center; margin-bottom: 22px; }
-    .pill {
-      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    .pill-switch button.active { background: var(--cyan); color: #06101f; }
+    header { text-align: center; margin-bottom: 20px; }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
       color: var(--lime); border: 1px solid rgba(163, 230, 53, 0.45);
-      background: rgba(163, 230, 53, 0.09); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(163, 230, 53, 0.1); padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
     h1 {
-      font-size: 1.95rem; font-weight: 800;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--lime));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+      font-size: 2rem; font-weight: 900; letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--lime));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .subtitle { font-size: 0.9rem; color: var(--text-muted); }
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .mode-btn {
-      padding: 13px 14px; border-radius: 14px; border: 1px solid var(--border-soft);
-      background: rgba(17, 24, 48, 0.72); color: var(--text-muted); font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .tab {
+      padding: 13px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--muted); font-weight: 800; font-size: 0.95rem; cursor: pointer;
     }
-    .mode-btn.active {
+    .tab.active {
       color: #fff; border-color: var(--cyan);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(244, 114, 182, 0.2));
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(244, 114, 182, 0.22));
     }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border-soft);
-      border-radius: 18px; padding: 20px; margin-bottom: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 18px; padding: 20px; margin-bottom: 16px;
     }
-    .section-label { font-size: 0.82rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; display: block; }
-    .date-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--cyan); margin-bottom: 8px; }
+    .date-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     select {
-      width: 100%; padding: 11px 10px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2); background: #0d152a;
-      color: var(--text-main); font-size: 0.95rem; font-weight: 600;
+      width: 100%; padding: 11px 8px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: var(--panel-2);
+      color: var(--text); font-size: 0.95rem; font-weight: 700;
     }
-    .gender-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .gender-btn {
-      padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border-soft);
-      background: #0d152a; color: var(--text-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    .gender-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .gbtn {
+      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
-    .gender-btn.active { border-color: var(--magenta); background: rgba(244, 114, 182, 0.22); color: #fff; }
-    .cta-btn {
-      width: 100%; padding: 14px 18px; border-radius: 12px; border: none;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta));
-      color: #06101f; font-size: 1rem; font-weight: 800; cursor: pointer;
+    .gbtn.active { border-color: var(--pink); background: rgba(244, 114, 182, 0.24); color: #fff; }
+    .run-btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      color: #06101f; font-weight: 900; font-size: 1rem; cursor: pointer;
     }
-    .hidden { display: none !important; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+    .hidden { display: none; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
     .badge {
-      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      border: 1px solid rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.12);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45);
     }
-    .badge.pink { border-color: rgba(244, 114, 182, 0.45); background: rgba(244, 114, 182, 0.12); }
-    .badge.lime { border-color: rgba(163, 230, 53, 0.45); background: rgba(163, 230, 53, 0.12); }
-    .result-title { text-align: center; font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
-    .result-sub { text-align: center; font-size: 0.86rem; color: var(--lime); margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .mini-box { background: rgba(10, 16, 33, 0.78); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; }
-    .mini-box h3 { font-size: 0.74rem; color: var(--cyan); margin-bottom: 4px; }
-    .mini-box .val { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; }
-    .pros-cons { font-size: 0.82rem; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px; }
-    .pros-cons p { margin-bottom: 5px; color: #cbd5e1; }
-    .pro { color: var(--lime); }
-    .con { color: var(--magenta); }
-    .detail-box {
+    .badge.pink { background: rgba(244, 114, 182, 0.15); border-color: rgba(244, 114, 182, 0.45); }
+    .badge.lime { background: rgba(163, 230, 53, 0.15); border-color: rgba(163, 230, 53, 0.45); }
+    .title { text-align: center; font-size: 1.35rem; font-weight: 900; }
+    .meta { text-align: center; color: var(--lime); font-size: 0.85rem; margin: 4px 0 14px; }
+    .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .box {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px;
+    }
+    .box h3 { font-size: 0.72rem; color: var(--cyan); letter-spacing: 0.08em; }
+    .box .name { font-size: 1rem; font-weight: 800; margin: 3px 0 8px; }
+    .box p { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
+    .note {
       background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--cyan);
-      border-radius: 0 12px 12px 0; padding: 13px 15px; margin-bottom: 12px;
+      border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 10px;
     }
-    .detail-box.lime { border-left-color: var(--lime); }
-    .detail-box.pink { border-left-color: var(--magenta); }
-    .detail-box h4 { font-size: 0.86rem; margin-bottom: 4px; }
-    .detail-box p { font-size: 0.86rem; color: #cbd5e1; }
-    .score-ring {
-      width: 116px; height: 116px; margin: 0 auto 12px; border-radius: 50%;
-      background: conic-gradient(var(--cyan) 0deg, var(--magenta) 180deg, rgba(255,255,255,0.1) 180deg);
+    .note.lime { border-left-color: var(--lime); }
+    .note.pink { border-left-color: var(--pink); }
+    .note h4 { font-size: 0.86rem; margin-bottom: 3px; }
+    .note p { font-size: 0.86rem; color: #cbd5e1; }
+    .score-wrap {
+      width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
+      background: conic-gradient(var(--cyan) 0deg, var(--pink) 270deg, rgba(255,255,255,0.12) 270deg);
     }
-    .score-inner {
-      width: 92px; height: 92px; border-radius: 50%; background: #0d152a;
+    .score-core {
+      width: 88px; height: 88px; border-radius: 50%; background: var(--panel-2);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .score-num { font-size: 1.6rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
-    .score-label { font-size: 0.66rem; color: var(--text-muted); }
-    .actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; }
+    .score-val { font-size: 1.55rem; font-weight: 900; color: var(--lime); line-height: 1.1; }
+    .score-sub { font-size: 0.65rem; color: var(--muted); }
+    .foot-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 10px; }
     .copy-btn {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(34, 211, 238, 0.5);
-      background: rgba(34, 211, 238, 0.14); color: #e0f2fe; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.14); color: #e0f2fe; font-weight: 800; font-size: 0.84rem; cursor: pointer;
     }
-    .copy-msg { font-size: 0.8rem; color: var(--lime); opacity: 0; transition: opacity 0.25s; }
-    footer { text-align: center; font-size: 0.74rem; color: var(--text-muted); margin-top: 14px; }
+    .status { font-size: 0.8rem; color: var(--lime); }
+    .err-bar {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3; font-size: 0.8rem;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="lang-toggle">
-        <button type="button" class="lang-btn active" id="langJP">JP</button>
-        <button type="button" class="lang-btn" id="langEN">EN</button>
+  <div class="wrap">
+    <div class="top">
+      <div class="pill-switch">
+        <button type="button" id="btnJP" class="active" onclick="setLang('JP')">JP</button>
+        <button type="button" id="btnEN" onclick="setLang('EN')">EN</button>
       </div>
     </div>
 
     <header>
-      <div class="pill" id="uiPill">3-IN-1 ORIGINAL METHOD</div>
+      <div class="tag" id="tTag">3-IN-1 ORIGINAL METHOD</div>
       <h1>TRIPLE ORACLE</h1>
-      <p class="subtitle" id="uiSubtitle">1,000人以上の鑑定から生まれた、自分と相性の3-in-1リセット診断</p>
+      <p class="sub" id="tSub">1,000人以上の鑑定から生まれた、方向性＆人生リセット診断</p>
     </header>
 
-    <div class="mode-tabs">
-      <button type="button" class="mode-btn active" id="tabPersonal">個人鑑定</button>
-      <button type="button" class="mode-btn" id="tabCompat">相性占い</button>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabP" onclick="setMode('personal')">個人鑑定</button>
+      <button type="button" class="tab" id="tabC" onclick="setMode('compat')">相性占い</button>
     </div>
 
-    <div class="card" id="personalPanel">
-      <span class="section-label" id="lblBirth1">生年月日を選択</span>
-      <div class="date-row">
-        <select id="p1Year"></select>
-        <select id="p1Month"></select>
-        <select id="p1Day"></select>
+    <section class="card" id="panelP">
+      <span class="label" id="tBirth1">生年月日を選択</span>
+      <div class="date-grid">
+        <select id="pY"></select>
+        <select id="pM"></select>
+        <select id="pD"></select>
       </div>
 
-      <span class="section-label" id="lblGender1">性別（ニュアンス切替）</span>
-      <div class="gender-row" id="p1GenderRow">
-        <button type="button" class="gender-btn active" data-g="male">男性</button>
-        <button type="button" class="gender-btn" data-g="female">女性</button>
-        <button type="button" class="gender-btn" data-g="open">指定なし</button>
+      <span class="label" id="tGender1">性別（ニュアンス切替）</span>
+      <div class="gender-grid" id="pGender">
+        <button type="button" class="gbtn active" data-g="male" onclick="pickGender('p', this)">男性</button>
+        <button type="button" class="gbtn" data-g="female" onclick="pickGender('p', this)">女性</button>
+        <button type="button" class="gbtn" data-g="open" onclick="pickGender('p', this)">指定なし</button>
       </div>
 
-      <button type="button" class="cta-btn" id="btnRunPersonal">鑑定する</button>
-    </div>
+      <button type="button" class="run-btn" id="tRunP" onclick="runPersonal()">鑑定する</button>
+    </section>
 
-    <div class="card hidden" id="compatPanel">
-      <span class="section-label" id="lblPersonA">あなたの生年月日</span>
-      <div class="date-row">
-        <select id="aYear"></select>
-        <select id="aMonth"></select>
-        <select id="aDay"></select>
+    <section class="card hidden" id="panelC">
+      <span class="label" id="tPersonA">あなたの生年月日</span>
+      <div class="date-grid">
+        <select id="aY"></select>
+        <select id="aM"></select>
+        <select id="aD"></select>
       </div>
-      <div class="gender-row" id="aGenderRow">
-        <button type="button" class="gender-btn active" data-g="male">男性</button>
-        <button type="button" class="gender-btn" data-g="female">女性</button>
-        <button type="button" class="gender-btn" data-g="open">指定なし</button>
-      </div>
-
-      <span class="section-label" id="lblPersonB">お相手の生年月日</span>
-      <div class="date-row">
-        <select id="bYear"></select>
-        <select id="bMonth"></select>
-        <select id="bDay"></select>
-      </div>
-      <div class="gender-row" id="bGenderRow">
-        <button type="button" class="gender-btn" data-g="male">男性</button>
-        <button type="button" class="gender-btn active" data-g="female">女性</button>
-        <button type="button" class="gender-btn" data-g="open">指定なし</button>
+      <div class="gender-grid" id="aGender">
+        <button type="button" class="gbtn active" data-g="male" onclick="pickGender('a', this)">男性</button>
+        <button type="button" class="gbtn" data-g="female" onclick="pickGender('a', this)">女性</button>
+        <button type="button" class="gbtn" data-g="open" onclick="pickGender('a', this)">指定なし</button>
       </div>
 
-      <button type="button" class="cta-btn" id="btnRunCompat">相性を診断する</button>
-    </div>
-
-    <div class="card hidden" id="personalResult">
-      <div class="badges" id="resBadges"></div>
-      <div class="result-title" id="resTitle"></div>
-      <div class="result-sub" id="resSub"></div>
-      <div class="grid-3" id="resCards"></div>
-      <div class="detail-box"><h4 id="lblSummary"></h4><p id="resSummary"></p></div>
-      <div class="detail-box lime"><h4 id="lblCareer"></h4><p id="resCareer"></p></div>
-      <div class="detail-box pink"><h4 id="lblLove"></h4><p id="resLove"></p></div>
-      <div class="actions">
-        <span class="copy-msg" id="copyMsg1">コピーしました</span>
-        <button type="button" class="copy-btn" id="btnCopy1">結果をコピー</button>
+      <span class="label" id="tPersonB">お相手の生年月日</span>
+      <div class="date-grid">
+        <select id="bY"></select>
+        <select id="bM"></select>
+        <select id="bD"></select>
       </div>
-    </div>
+      <div class="gender-grid" id="bGender">
+        <button type="button" class="gbtn" data-g="male" onclick="pickGender('b', this)">男性</button>
+        <button type="button" class="gbtn active" data-g="female" onclick="pickGender('b', this)">女性</button>
+        <button type="button" class="gbtn" data-g="open" onclick="pickGender('b', this)">指定なし</button>
+      </div>
 
-    <div class="card hidden" id="compatResult">
-      <div class="score-ring" id="scoreRing">
-        <div class="score-inner">
-          <div class="score-num" id="scoreNum">0%</div>
-          <div class="score-label">MATCH</div>
+      <button type="button" class="run-btn" id="tRunC" onclick="runCompat()">相性を診断する</button>
+    </section>
+
+    <section class="card hidden" id="resP">
+      <div class="badges" id="pBadges"></div>
+      <div class="title" id="pTitle"></div>
+      <div class="meta" id="pMeta"></div>
+      <div class="cards3" id="pCards"></div>
+      <div class="note"><h4 id="tSum"></h4><p id="pSum"></p></div>
+      <div class="note lime"><h4 id="tCar"></h4><p id="pCar"></p></div>
+      <div class="note pink"><h4 id="tLov"></h4><p id="pLov"></p></div>
+      <div class="foot-actions">
+        <span class="status" id="stP"></span>
+        <button type="button" class="copy-btn" id="tCopyP" onclick="copyRes('p')">結果をコピー</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="resC">
+      <div class="score-wrap" id="cRing">
+        <div class="score-core">
+          <div class="score-val" id="cScore">0%</div>
+          <div class="score-sub">MATCH</div>
         </div>
       </div>
-      <div class="result-title" id="compatTitle"></div>
-      <div class="result-sub" id="compatSub"></div>
-      <div class="detail-box"><h4 id="lblCompatLove"></h4><p id="compatLoveText"></p></div>
-      <div class="detail-box lime"><h4 id="lblCompatWork"></h4><p id="compatWorkText"></p></div>
-      <div class="detail-box pink"><h4 id="lblCompatTip"></h4><p id="compatTipText"></p></div>
-      <div class="actions">
-        <span class="copy-msg" id="copyMsg2">コピーしました</span>
-        <button type="button" class="copy-btn" id="btnCopy2">結果をコピー</button>
+      <div class="title" id="cTitle"></div>
+      <div class="meta" id="cMeta"></div>
+      <div class="note"><h4 id="tCLov"></h4><p id="cLov"></p></div>
+      <div class="note lime"><h4 id="tCWork"></h4><p id="cWork"></p></div>
+      <div class="note pink"><h4 id="tCTip"></h4><p id="cTip"></p></div>
+      <div class="foot-actions">
+        <span class="status" id="stC"></span>
+        <button type="button" class="copy-btn" id="tCopyC" onclick="copyRes('c')">結果をコピー</button>
       </div>
-    </div>
+    </section>
 
-    <footer>TRIPLE ORACLE · Free Preview Tool</footer>
+    <div class="err-bar hidden" id="errBox"></div>
   </div>
 
   <script>
-    (function () {
-      let currentLang = "JP";
-      let p1Gender = "male", aGender = "male", bGender = "female";
+    window.onerror = function (msg) {
+      var box = document.getElementById("errBox");
+      if (box) {
+        box.classList.remove("hidden");
+        box.textContent = "JS Notice: " + msg;
+      }
+    };
 
-      const I18N = {
-        JP: {
-          pill: "3-IN-1 ORIGINAL METHOD",
-          subtitle: "1,000人以上の鑑定から生まれた、自分と相性の3-in-1リセット診断",
-          tabPersonal: "個人鑑定", tabCompat: "相性占い",
-          lblBirth1: "生年月日を選択", lblGender1: "性別（ニュアンス切替）",
-          lblPersonA: "あなたの生年月日", lblPersonB: "お相手の生年月日",
-          male: "男性", female: "女性", open: "指定なし",
-          btnPersonal: "鑑定する", btnCompat: "相性を診断する",
-          lblSummary: "総合リード（あなたの方向性・人生リセット）",
-          lblCareer: "適性のある職種・ワークスタイル", lblLove: "恋愛観・相性の良いタイプ",
-          lblCompatLove: "恋愛・パートナーとしての相性", lblCompatWork: "仕事・チームとしての相性",
-          lblCompatTip: "関係を良くするアドバイス", copyBtn: "結果をコピー", copied: "コピーしました",
-          proLabel: "長所：", conLabel: "短所："
-        },
-        EN: {
-          pill: "3-IN-1 ORIGINAL METHOD",
-          subtitle: "Built from 1,000+ real readings. Reset your path & skyrocket your luck.",
-          tabPersonal: "Personal", tabCompat: "Compatibility",
-          lblBirth1: "Select your birth date", lblGender1: "Style filter",
-          lblPersonA: "Your birth date", lblPersonB: "Partner's birth date",
-          male: "Male", female: "Female", open: "Open",
-          btnPersonal: "Reveal My Reading", btnCompat: "Check Match",
-          lblSummary: "Overall Direction & Life Reset",
-          lblCareer: "Career Fit & Work Style", lblLove: "Love Style & Best Match",
-          lblCompatLove: "Love & Partner Chemistry", lblCompatWork: "Work & Team Synergy",
-          lblCompatTip: "Tip to Level Up Together", copyBtn: "Copy Result", copied: "Copied!",
-          proLabel: "Strength: ", conLabel: "Blind spot: "
-        }
+    var LANG = "JP";
+    var G = { p: "male", a: "male", b: "female" };
+    var LAST_TEXT = { p: "", c: "" };
+
+    var TXT = {
+      JP: {
+        tag: "3-IN-1 ORIGINAL METHOD",
+        sub: "1,000人以上の鑑定から生まれた、方向性＆人生リセット診断",
+        tabP: "個人鑑定", tabC: "相性占い",
+        birth1: "生年月日を選択", gender1: "性別（ニュアンス切替）",
+        personA: "あなたの生年月日", personB: "お相手の生年月日",
+        runP: "鑑定する", runC: "相性を診断する",
+        sum: "方向性・人生リセット", car: "適職・ワークスタイル", lov: "恋愛観・相性の良いタイプ",
+        cLov: "恋愛・パートナー相性", cWork: "仕事・チーム相性", cTip: "関係を良くするヒント",
+        copy: "結果をコピー", copied: "コピーしました",
+        male: "男性", female: "女性", open: "指定なし",
+        pro: "長所: ", con: "短所: "
+      },
+      EN: {
+        tag: "3-IN-1 ORIGINAL METHOD",
+        sub: "Built from 1,000+ real readings. Reset your path & skyrocket your luck.",
+        tabP: "Personal", tabC: "Compatibility",
+        birth1: "Select birth date", gender1: "Style filter",
+        personA: "Your birth date", personB: "Partner's birth date",
+        runP: "Reveal Reading", runC: "Check Match",
+        sum: "Direction & Reset", car: "Career Fit", lov: "Love & Best Match",
+        cLov: "Love Chemistry", cWork: "Work Synergy", cTip: "Tip Together",
+        copy: "Copy Result", copied: "Copied!",
+        male: "Male", female: "Female", open: "Open",
+        pro: "Strength: ", con: "Blind spot: "
+      }
+    };
+
+    var KYUSEI = {
+      1: { jp: "一白水星", en: "1 White Water", proJP: "柔軟な知性と洞察力。", conJP: "抱え込みやすい。", proEN: "Flexible intuition.", conEN: "Can overthink.", carJP: "企画・リサーチ・IT", carEN: "Strategy, research, IT" },
+      2: { jp: "二黒土星", en: "2 Black Earth", proJP: "継続力と包容力。", conJP: "慎重すぎて迷う。", proEN: "Steady warmth.", conEN: "Overly cautious.", carJP: "管理・教育・不動産", carEN: "Ops, education, real estate" },
+      3: { jp: "三碧木星", en: "3 Jade Wood", proJP: "スピードと発想力。", conJP: "熱しやすく冷めやすい。", proEN: "Fast innovator.", conEN: "Impatient.", carJP: "広報・SNS・メディア", carEN: "Media, PR, content" },
+      4: { jp: "四緑木星", en: "4 Green Wood", proJP: "調和力と人縁。", conJP: "合わせすぎる。", proEN: "Natural connector.", conEN: "People-pleasing.", carJP: "営業・PR・運営", carEN: "Sales, PR, community" },
+      5: { jp: "五黄土星", en: "5 Yellow Earth", proJP: "統率力と突破力。", conJP: "頑固に見えやすい。", proEN: "Strong leader.", conEN: "Too intense.", carJP: "起業・経営・主導役", carEN: "Founder, executive" },
+      6: { jp: "六白金星", en: "6 White Metal", proJP: "誠実さと品格。", conJP: "完璧主義。", proEN: "High standards.", conEN: "Perfectionist.", carJP: "金融・法務・管理職", carEN: "Finance, law, leads" },
+      7: { jp: "七赤金星", en: "7 Red Metal", proJP: "センスと愛嬌。", conJP: "飽きっぽい。", proEN: "Stylish charm.", conEN: "Restless.", carJP: "美容・接客・企画", carEN: "Beauty, hospitality" },
+      8: { jp: "八白土星", en: "8 White Earth", proJP: "芯の強さと粘り。", conJP: "切替に時間がかかる。", proEN: "Resilient pivot.", conEN: "Slow to shift.", carJP: "不動産・資産・変革", carEN: "Real estate, resets" },
+      9: { jp: "九紫火星", en: "9 Purple Fire", proJP: "直感と表現力。", conJP: "波が激しい。", proEN: "Magnetic spark.", conEN: "Burnout risk.", carJP: "デザイン・発信・講師", carEN: "Branding, art, coaching" }
+    };
+
+    var ZODIAC = [
+      { jp: "山羊座", en: "Capricorn", s: [12,22], e: [1,19], proJP: "着実な実行力。", conJP: "休みにくい。", proEN: "Disciplined.", conEN: "Hard to unwind." },
+      { jp: "水瓶座", en: "Aquarius", s: [1,20], e: [2,18], proJP: "独創性。", conJP: "本音が見えにくい。", proEN: "Original.", conEN: "Detached." },
+      { jp: "魚座", en: "Pisces", s: [2,19], e: [3,20], proJP: "共感力。", conJP: "流されやすい。", proEN: "Empathetic.", conEN: "Loose boundaries." },
+      { jp: "牡羊座", en: "Aries", s: [3,21], e: [4,19], proJP: "即行動。", conJP: "急ぎがち。", proEN: "Bold starter.", conEN: "Rushes ahead." },
+      { jp: "牡牛座", en: "Taurus", s: [4,20], e: [5,20], proJP: "安定感。", conJP: "腰が重い。", proEN: "Grounded.", conEN: "Stubborn." },
+      { jp: "双子座", en: "Gemini", s: [5,21], e: [6,21], proJP: "情報感度。", conJP: "分散しやすい。", proEN: "Quick-witted.", conEN: "Scattered." },
+      { jp: "蟹座", en: "Cancer", s: [6,22], e: [7,22], proJP: "愛情と直感。", conJP: "警戒心が強い。", proEN: "Protective.", conEN: "Guarded." },
+      { jp: "獅子座", en: "Leo", s: [7,23], e: [8,22], proJP: "存在感。", conJP: "頼りにくい。", proEN: "Confident.", conEN: "Proud." },
+      { jp: "乙女座", en: "Virgo", s: [8,23], e: [9,22], proJP: "分析と整理。", conJP: "細部が気になる。", proEN: "Precise.", conEN: "Over-analyzes." },
+      { jp: "天秤座", en: "Libra", s: [9,23], e: [10,23], proJP: "社交バランス。", conJP: "決めづらい。", proEN: "Balanced.", conEN: "Indecisive." },
+      { jp: "蠍座", en: "Scorpio", s: [10,24], e: [11,22], proJP: "集中と一途さ。", conJP: "抱え込む。", proEN: "Magnetic.", conEN: "Clingy." },
+      { jp: "射手座", en: "Sagittarius", s: [11,23], e: [12,21], proJP: "冒険心。", conJP: "単調が苦手。", proEN: "Explorer.", conEN: "Restless." }
+    ];
+
+    var ANIMALS = {
+      "狼": { en: "Wolf", g: "EARTH", proJP: "独自の美学。", conJP: "誤解されやすい。", proEN: "Unique rhythm.", conEN: "Hard to read.", lovJP: "自立した相手と◎", lovEN: "Independent types." },
+      "猿": { en: "Monkey", g: "EARTH", proJP: "機転が利く。", conJP: "飽きやすい。", proEN: "Clever.", conEN: "Distracted.", lovJP: "テンポ重視。", lovEN: "Playful pace." },
+      "虎": { en: "Tiger", g: "EARTH", proJP: "全体把握。", conJP: "抱え込む。", proEN: "Big picture.", conEN: "Overworks.", lovJP: "対等な関係。", lovEN: "Equal bond." },
+      "子守熊": { en: "Koala", g: "EARTH", proJP: "戦略家。", conJP: "動き出しが遅い。", proEN: "Planner.", conEN: "Hesitant.", lovJP: "安心感重視。", lovEN: "Calm vibe." },
+      "こじか": { en: "Fawn", g: "MOON", proJP: "愛され力。", conJP: "人見知り。", proEN: "Loyal.", conEN: "Guarded.", lovJP: "誠実な相手。", lovEN: "Steady care." },
+      "黒ひょう": { en: "Black Panther", g: "MOON", proJP: "美意識。", conJP: "繊細。", proEN: "Stylish.", conEN: "Touchy.", lovJP: "尊重し合う。", lovEN: "Mutual respect." },
+      "たぬき": { en: "Raccoon Dog", g: "MOON", proJP: "空気を読む。", conJP: "無理をする。", proEN: "Grounded.", conEN: "Overextends.", lovJP: "穏やか関係。", lovEN: "Gentle match." },
+      "ひつじ": { en: "Sheep", g: "MOON", proJP: "調和力。", conJP: "合わせすぎる。", proEN: "Team-minded.", conEN: "Approval-seeking.", lovJP: "共有できる相手。", lovEN: "Shared moments." },
+      "チーター": { en: "Cheetah", g: "SUN", proJP: "即行動。", conJP: "粘りが弱い。", proEN: "Fast.", conEN: "Moves on fast.", lovJP: "応援し合う。", lovEN: "Upbeat flow." },
+      "ライオン": { en: "Lion", g: "SUN", proJP: "カリスマ。", conJP: "弱音が出ない。", proEN: "Bold.", conEN: "Guarded pride.", lovJP: "芯のある相手。", lovEN: "Strong match." },
+      "ゾウ": { en: "Elephant", g: "SUN", proJP: "集中力。", conJP: "融通が利かない。", proEN: "Focused.", conEN: "Rigid.", lovJP: "行動で示す相手。", lovEN: "Steady loyalty." },
+      "ペガサス": { en: "Pegasus", g: "SUN", proJP: "自由な直感。", conJP: "波が大きい。", proEN: "Visionary.", conEN: "Mood-driven.", lovJP: "束縛しない相手。", lovEN: "Space & spark." }
+    };
+
+    var SIXTY = [
+      "チーター","たぬき","猿","子守熊","黒ひょう","虎","チーター","たぬき","猿","子守熊",
+      "ひつじ","ペガサス","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス","狼","ひつじ",
+      "猿","子守熊","黒ひょう","虎","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス",
+      "たぬき","猿","子守熊","黒ひょう","虎","狼","チーター","たぬき","猿","子守熊",
+      "黒ひょう","虎","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス","狼","ひつじ",
+      "ゾウ","ライオン","こじか","ペガサス","狼","ひつじ","黒ひょう","虎","狼","ひつじ"
+    ];
+
+    function fillDate(yId, mId, dId, dy, dm, dd) {
+      var yEl = document.getElementById(yId), mEl = document.getElementById(mId), dEl = document.getElementById(dId);
+      var cy = Number(yEl.value) || dy, cm = Number(mEl.value) || dm, cd = Number(dEl.value) || dd;
+      yEl.innerHTML = ""; mEl.innerHTML = ""; dEl.innerHTML = "";
+      for (var y = 2015; y >= 1940; y--) {
+        yEl.add(new Option(LANG === "JP" ? y + "年" : String(y), y, false, y === cy));
+      }
+      for (var m = 1; m <= 12; m++) {
+        mEl.add(new Option(LANG === "JP" ? m + "月" : String(m), m, false, m === cm));
+      }
+      for (var d = 1; d <= 31; d++) {
+        dEl.add(new Option(LANG === "JP" ? d + "日" : String(d), d, false, d === cd));
+      }
+    }
+
+    function calcKyusei(y, m, d) {
+      var yr = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+      var s = String(yr).split("").reduce(function (a, c) { return a + Number(c); }, 0);
+      while (s >= 10) s = String(s).split("").reduce(function (a, c) { return a + Number(c); }, 0);
+      var n = 11 - s;
+      if (n > 9) n -= 9;
+      return n === 0 ? 9 : n;
+    }
+
+    function calcZodiac(m, d) {
+      for (var i = 0; i < ZODIAC.length; i++) {
+        var z = ZODIAC[i];
+        if ((m === z.s[0] && d >= z.s[1]) || (m === z.e[0] && d <= z.e[1])) return z;
+      }
+      return ZODIAC[0];
+    }
+
+    function calcAnimal(y, m, d) {
+      var diff = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+      var key = SIXTY[((diff + 10) % 60 + 60) % 60];
+      var info = ANIMALS[key];
+      return { key: key, en: info.en, g: info.g, proJP: info.proJP, conJP: info.conJP, proEN: info.proEN, conEN: info.conEN, lovJP: info.lovJP, lovEN: info.lovEN };
+    }
+
+    function setLang(lang) {
+      LANG = lang;
+      var t = TXT[lang];
+      document.getElementById("btnJP").className = lang === "JP" ? "active" : "";
+      document.getElementById("btnEN").className = lang === "EN" ? "active" : "";
+      document.getElementById("tTag").textContent = t.tag;
+      document.getElementById("tSub").textContent = t.sub;
+      document.getElementById("tabP").textContent = t.tabP;
+      document.getElementById("tabC").textContent = t.tabC;
+      document.getElementById("tBirth1").textContent = t.birth1;
+      document.getElementById("tGender1").textContent = t.gender1;
+      document.getElementById("tPersonA").textContent = t.personA;
+      document.getElementById("tPersonB").textContent = t.personB;
+      document.getElementById("tRunP").textContent = t.runP;
+      document.getElementById("tRunC").textContent = t.runC;
+      document.getElementById("tSum").textContent = t.sum;
+      document.getElementById("tCar").textContent = t.car;
+      document.getElementById("tLov").textContent = t.lov;
+      document.getElementById("tCLov").textContent = t.cLov;
+      document.getElementById("tCWork").textContent = t.cWork;
+      document.getElementById("tCTip").textContent = t.cTip;
+      document.getElementById("tCopyP").textContent = t.copy;
+      document.getElementById("tCopyC").textContent = t.copy;
+      var gbtns = document.querySelectorAll(".gbtn");
+      for (var i = 0; i < gbtns.length; i++) {
+        gbtns[i].textContent = t[gbtns[i].getAttribute("data-g")];
+      }
+      fillDate("pY", "pM", "pD", 1985, 6, 15);
+      fillDate("aY", "aM", "aD", 1985, 6, 15);
+      fillDate("bY", "bM", "bD", 1990, 9, 20);
+      if (!document.getElementById("resP").classList.contains("hidden")) runPersonal();
+      if (!document.getElementById("resC").classList.contains("hidden")) runCompat();
+    }
+
+    function setMode(mode) {
+      var isP = mode === "personal";
+      document.getElementById("tabP").className = isP ? "tab active" : "tab";
+      document.getElementById("tabC").className = isP ? "tab" : "tab active";
+      document.getElementById("panelP").className = isP ? "card" : "card hidden";
+      document.getElementById("panelC").className = isP ? "card hidden" : "card";
+      document.getElementById("resC").className = "card hidden";
+      if (!isP) document.getElementById("resP").className = "card hidden";
+    }
+
+    function pickGender(who, el) {
+      var row = el.parentNode.querySelectorAll(".gbtn");
+      for (var i = 0; i < row.length; i++) row[i].className = "gbtn";
+      el.className = "gbtn active";
+      G[who] = el.getAttribute("data-g");
+    }
+
+    function runPersonal() {
+      var y = Number(document.getElementById("pY").value);
+      var m = Number(document.getElementById("pM").value);
+      var d = Number(document.getElementById("pD").value);
+      var k = KYUSEI[calcKyusei(y, m, d)];
+      var z = calcZodiac(m, d);
+      var a = calcAnimal(y, m, d);
+      var t = TXT[LANG], jp = LANG === "JP";
+
+      document.getElementById("pBadges").innerHTML =
+        '<span class="badge">' + (jp ? k.jp : k.en) + '</span>' +
+        '<span class="badge pink">' + (jp ? z.jp : z.en) + '</span>' +
+        '<span class="badge lime">' + (jp ? a.key : a.en) + ' (' + a.g + ')</span>';
+      document.getElementById("pTitle").textContent = jp ? (k.jp + " × " + z.jp + " × " + a.key) : (k.en + " × " + z.en + " × " + a.en);
+      document.getElementById("pMeta").textContent = "Group: " + a.g + " · " + t[G.p];
+
+      document.getElementById("pCards").innerHTML =
+        '<div class="box"><h3>LENS 1</h3><div class="name">' + (jp ? k.jp : k.en) + '</div><p>' + t.pro + (jp ? k.proJP : k.proEN) + '</p><p>' + t.con + (jp ? k.conJP : k.conEN) + '</p></div>' +
+        '<div class="box"><h3>LENS 2</h3><div class="name">' + (jp ? z.jp : z.en) + '</div><p>' + t.pro + (jp ? z.proJP : z.proEN) + '</p><p>' + t.con + (jp ? z.conJP : z.conEN) + '</p></div>' +
+        '<div class="box"><h3>LENS 3</h3><div class="name">' + (jp ? a.key : a.en) + ' (' + a.g + ')</div><p>' + t.pro + (jp ? a.proJP : a.proEN) + '</p><p>' + t.con + (jp ? a.conJP : a.conEN) + '</p></div>';
+
+      var sumText = jp
+        ? (a.g + "の感覚を軸に、無理な我慢をやめて環境を少し変えると流れが軽くなります。")
+        : ("Lean into your " + a.g + " rhythm and tweak your setup instead of forcing it.");
+      var carText = jp ? k.carJP : k.carEN;
+      var lovText = jp ? a.lovJP : a.lovEN;
+
+      document.getElementById("pSum").textContent = sumText;
+      document.getElementById("pCar").textContent = carText;
+      document.getElementById("pLov").textContent = lovText;
+      LAST_TEXT.p = "TRIPLE ORACLE\n" + document.getElementById("pTitle").textContent + "\n" + sumText + "\n" + carText;
+      document.getElementById("resP").className = "card";
+    }
+
+    function runCompat() {
+      var ay = Number(document.getElementById("aY").value), am = Number(document.getElementById("aM").value), ad = Number(document.getElementById("aD").value);
+      var by = Number(document.getElementById("bY").value), bm = Number(document.getElementById("bM").value), bd = Number(document.getElementById("bD").value);
+      var ak = calcKyusei(ay, am, ad), bk = calcKyusei(by, bm, bd);
+      var aa = calcAnimal(ay, am, ad), ba = calcAnimal(by, bm, bd);
+      var jp = LANG === "JP";
+
+      var score = 75 + (aa.g === ba.g ? 14 : 7) + ((ak + bk) % 3 === 0 ? 5 : 0);
+      if (score > 98) score = 98;
+      var deg = Math.round(score * 3.6);
+
+      document.getElementById("cRing").style.background =
+        "conic-gradient(var(--cyan) 0deg, var(--pink) " + deg + "deg, rgba(255,255,255,0.12) " + deg + "deg)";
+      document.getElementById("cScore").textContent = score + "%";
+      document.getElementById("cTitle").textContent = jp ? (aa.key + " × " + ba.key) : (aa.en + " × " + ba.en);
+      document.getElementById("cMeta").textContent = aa.g + " × " + ba.g;
+      document.getElementById("cLov").textContent = jp ? (aa.lovJP + " / " + ba.lovJP) : (aa.lovEN + " / " + ba.lovEN);
+      document.getElementById("cWork").textContent = jp ? (KYUSEI[ak].carJP + " / " + KYUSEI[bk].carJP) : (KYUSEI[ak].carEN + " / " + KYUSEI[bk].carEN);
+      document.getElementById("cTip").textContent = jp ? "テンポの違いを否定せず、役割を分けると好循環になります。" : "Respect different pacing and split roles naturally.";
+      LAST_TEXT.c = "TRIPLE ORACLE MATCH\n" + score + "% " + document.getElementById("cTitle").textContent;
+      document.getElementById("resC").className = "card";
+    }
+
+    function copyRes(kind) {
+      var text = LAST_TEXT[kind] || "TRIPLE ORACLE";
+      var st = document.getElementById(kind === "p" ? "stP" : "stC");
+      var done = function () {
+        st.textContent = TXT[LANG].copied;
+        setTimeout(function () { st.textContent = ""; }, 1800);
       };
-
-      const KYUSEI = {
-        1: { jp: "一白水星", en: "1 White Water", proJP: "柔軟な知性と深い洞察力。", conJP: "考えすぎて抱え込みやすい。", proEN: "Flexible intellect and deep intuition.", conEN: "Can overthink and bottle feelings.", careerJP: "企画・リサーチ・IT・カウンセリング", careerEN: "Strategy, research, IT, counseling" },
-        2: { jp: "二黒土星", en: "2 Black Earth", proJP: "堅実な継続力と包容力。", conJP: "慎重すぎてチャンスを逃しやすい。", proEN: "Steady consistency and warmth.", conEN: "Can be overly cautious.", careerJP: "マネジメント・教育・総務・不動産", careerEN: "Operations, education, real estate" },
-        3: { jp: "三碧木星", en: "3 Jade Wood", proJP: "スピードと発想力が抜群。", conJP: "熱しやすく冷めやすい。", proEN: "Fast-moving innovator.", conEN: "Can lose patience quickly.", careerJP: "広報・メディア・SNS発信", careerEN: "Media, marketing, content creation" },
-        4: { jp: "四緑木星", en: "4 Green Wood", proJP: "調和力と人縁を活かす力。", conJP: "周囲に合わせすぎて迷いやすい。", proEN: "Natural connector.", conEN: "Can hesitate to please everyone.", careerJP: "営業・PR・コミュニティ運営", careerEN: "PR, sales, community building" },
-        5: { jp: "五黄土星", en: "5 Yellow Earth", proJP: "圧倒的なエネルギーと統率力。", conJP: "基準が強くなりすぎて頑固に見えやすい。", proEN: "Powerful leadership.", conEN: "Can feel too intense.", careerJP: "起業・経営・プロジェクトリーダー", careerEN: "Founder, executive, project lead" },
-        6: { jp: "六白金星", en: "6 White Metal", proJP: "高い理想と誠実さ。", conJP: "完璧主義で自分に厳しい。", proEN: "High standards and integrity.", conEN: "Perfectionism can drain you.", careerJP: "金融・法務・管理職", careerEN: "Finance, law, executive leadership" },
-        7: { jp: "七赤金星", en: "7 Red Metal", proJP: "洗練されたセンスと愛嬌。", conJP: "飽きっぽさや衝動買いに注意。", proEN: "Stylish charm and wit.", conEN: "Watch out for restlessness.", careerJP: "ファッション・美容・接客", careerEN: "Fashion, beauty, hospitality" },
-        8: { jp: "八白土星", en: "8 White Earth", proJP: "揺るがない芯と粘り強さ。", conJP: "切り替えに時間がかかる。", proEN: "Unshakable resilience.", conEN: "Can resist sudden shifts.", careerJP: "不動産・資産形成・キャリア支援", careerEN: "Real estate, wealth, transformation" },
-        9: { jp: "九紫火星", en: "9 Purple Fire", proJP: "鋭い直感と表現力。", conJP: "感情の波やエネルギー切れに注意。", proEN: "Sharp intuition and expression.", conEN: "Energy spikes can cause burnout.", careerJP: "デザイン・アート・ブランディング", careerEN: "Branding, art, design, coaching" }
-      };
-
-      const ZODIAC = [
-        { jp: "山羊座", en: "Capricorn", start: [12,22], end: [1,19], proJP: "着実に積み上げる実行力。", conJP: "力を抜くのが苦手。", proEN: "Disciplined and reliable.", conEN: "Can forget to relax." },
-        { jp: "水瓶座", en: "Aquarius", start: [1,20], end: [2,18], proJP: "独創性とフェアな視点。", conJP: "マイペースで本音が見えにくい。", proEN: "Original and independent.", conEN: "Can seem detached." },
-        { jp: "魚座", en: "Pisces", start: [2,19], end: [3,20], proJP: "豊かな感受性と共感力。", conJP: "周囲に流されやすい。", proEN: "Empathetic and creative.", conEN: "Can lose boundaries." },
-        { jp: "牡羊座", en: "Aries", start: [3,21], end: [4,19], proJP: "即行動できる突破力。", conJP: "結論を急ぎがち。", proEN: "Bold starter.", conEN: "Can rush ahead." },
-        { jp: "牡牛座", en: "Taurus", start: [4,20], end: [5,20], proJP: "確かな審美眼と安定感。", conJP: "腰が重くなることがある。", proEN: "Grounded staying power.", conEN: "Can dig in too hard." },
-        { jp: "双子座", en: "Gemini", start: [5,21], end: [6,21], proJP: "情報感度と軽快なトーク。", conJP: "興味が分散しやすい。", proEN: "Curious and adaptable.", conEN: "Can scatter energy." },
-        { jp: "蟹座", en: "Cancer", start: [6,22], end: [7,22], proJP: "深い愛情と直感。", conJP: "警戒心が強め。", proEN: "Loyal and protective.", conEN: "Can retreat into a shell." },
-        { jp: "獅子座", en: "Leo", start: [7,23], end: [8,22], proJP: "堂々とした存在感。", conJP: "頼るのが苦手。", proEN: "Confident and warm.", conEN: "Pride can block help." },
-        { jp: "乙女座", en: "Virgo", start: [8,23], end: [9,22], proJP: "細やかな観察眼と整理力。", conJP: "細部が気になって疲れる。", proEN: "Sharp eye for detail.", conEN: "Can over-analyze." },
-        { jp: "天秤座", en: "Libra", start: [9,23], end: [10,23], proJP: "洗練された社交バランス。", conJP: "本音を隠しがち。", proEN: "Balanced and stylish.", conEN: "Can stall on choices." },
-        { jp: "蠍座", en: "Scorpio", start: [10,24], end: [11,22], proJP: "深い集中力と一途さ。", conJP: "手放しにくい執着心。", proEN: "Focused and magnetic.", conEN: "Can hold on too tightly." },
-        { jp: "射手座", en: "Sagittarius", start: [11,23], end: [12,21], proJP: "自由な冒険心と理想。", conJP: "ルーティンが苦手。", proEN: "Optimistic explorer.", conEN: "Can get bored easily." }
-      ];
-
-      const ANIMALS = {
-        "狼": { en: "Wolf", group: "EARTH", proJP: "独自の美意識とペースを貫く。", conJP: "説明不足で誤解されやすい。", proEN: "Original creator.", conEN: "Hard to read.", loveJP: "自立した相手と好相性。", loveEN: "Clicks with independent types." },
-        "猿": { en: "Monkey", group: "EARTH", proJP: "機転が利き器用。", conJP: "飽きやすい。", proEN: "Quick and clever.", conEN: "Gets distracted.", loveJP: "テンポが合う相手が◎。", loveEN: "Playful chemistry." },
-        "虎": { en: "Tiger", group: "EARTH", proJP: "広い視野とバランス感覚。", conJP: "抱え込みやすい。", proEN: "Big-picture strategist.", conEN: "Overworks alone.", loveJP: "対等な関係が◎。", loveEN: "Equal partnership." },
-        "子守熊": { en: "Koala", group: "EARTH", proJP: "長期視点の戦略家。", conJP: "動くまでが長い。", proEN: "Long-term planner.", conEN: "Waits too long.", loveJP: "安心感ある相手と◎。", loveEN: "Calm chemistry." },
-        "こじか": { en: "Fawn", group: "MOON", proJP: "ピュアな感性と愛され力。", conJP: "警戒心が強い。", proEN: "Pure and loyal.", conEN: "Slow to warm up.", loveJP: "誠実な相手が◎。", loveEN: "Consistent affection." },
-        "黒ひょう": { en: "Black Panther", group: "MOON", proJP: "スマートな美意識。", conJP: "批判に繊細。", proEN: "Stylish and sharp.", conEN: "Sensitive pride.", loveJP: "尊重し合える相手と◎。", loveEN: "Mutual respect." },
-        "たぬき": { en: "Raccoon Dog", group: "MOON", proJP: "経験と空気を読む力。", conJP: "断れず無理をする。", proEN: "Grounded and perceptive.", conEN: "Overextends.", loveJP: "穏やかな関係が長続き。", loveEN: "Steady energy." },
-        "ひつじ": { en: "Sheep", group: "MOON", proJP: "調和と客観的分析力。", conJP: "周囲に合わせすぎる。", proEN: "Team-minded analyst.", conEN: "Seeks approval.", loveJP: "共有できる相手と◎。", loveEN: "Shared moments." },
-        "チーター": { en: "Cheetah", group: "SUN", proJP: "即行動のスピードスター。", conJP: "粘りに欠けることも。", proEN: "Fast and bright.", conEN: "Moves on quickly.", loveJP: "挑戦を応援する相手と◎。", loveEN: "Upbeat momentum." },
-        "ライオン": { en: "Lion", group: "SUN", proJP: "カリスマ性と責任感。", conJP: "弱みを見せにくい。", proEN: "Charismatic leader.", conEN: "Hides vulnerability.", loveJP: "芯のある相手と◎。", loveEN: "Quiet strength." },
-        "ゾウ": { en: "Elephant", group: "SUN", proJP: "圧倒的な集中力と努力。", conJP: "融通が利きにくい。", proEN: "Unstoppable focus.", conEN: "Too rigid.", loveJP: "行動で示す相手と◎。", loveEN: "Steady loyalty." },
-        "ペガサス": { en: "Pegasus", group: "SUN", proJP: "自由な発想と直感。", conJP: "波が大きい。", proEN: "Free-spirited visionary.", conEN: "Mood-driven.", loveJP: "束縛しない相手と◎。", loveEN: "Breathing room." }
-      };
-
-      const SIXTY_ANIMALS = [
-        "チーター","たぬき","猿","子守熊","黒ひょう","虎","チーター","たぬき","猿","子守熊",
-        "ひつじ","ペガサス","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス","狼","ひつじ",
-        "猿","子守熊","黒ひょう","虎","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス",
-        "たぬき","猿","子守熊","黒ひょう","虎","狼","チーター","たぬき","猿","子守熊",
-        "黒ひょう","虎","狼","ひつじ","ゾウ","ライオン","こじか","ペガサス","狼","ひつじ",
-        "ゾウ","ライオン","こじか","ペガサス","狼","ひつじ","黒ひょう","虎","狼","ひつじ"
-      ];
-
-      function fillSelects(yId, mId, dId, defY, defM, defD) {
-        const ySel = document.getElementById(yId), mSel = document.getElementById(mId), dSel = document.getElementById(dId);
-        ySel.innerHTML = ""; mSel.innerHTML = ""; dSel.innerHTML = "";
-        for (let y = 2015; y >= 1940; y--) ySel.add(new Option(currentLang === "JP" ? `${y}年` : `${y}`, y, false, y === defY));
-        for (let m = 1; m <= 12; m++) mSel.add(new Option(currentLang === "JP" ? `${m}月` : `${m}`, m, false, m === defM));
-        for (let d = 1; d <= 31; d++) dSel.add(new Option(currentLang === "JP" ? `${d}日` : `${d}`, d, false, d === defD));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
       }
-
-      function calcKyusei(year, month, day) {
-        const y = (month < 2 || (month === 2 && day < 4)) ? year - 1 : year;
-        let sum = String(y).split("").reduce((a, c) => a + Number(c), 0);
-        while (sum >= 10) sum = String(sum).split("").reduce((a, c) => a + Number(c), 0);
-        let n = 11 - sum;
-        if (n > 9) n -= 9;
-        return n === 0 ? 9 : n;
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
       }
+    }
 
-      function calcZodiac(month, day) {
-        for (const z of ZODIAC) {
-          const [sm, sd] = z.start, [em, ed] = z.end;
-          if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
-        }
-        return ZODIAC[0];
-      }
-
-      function calcAnimal(year, month, day) {
-        const diff = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(1900, 0, 1)) / 86400000);
-        const key = SIXTY_ANIMALS[((diff + 10) % 60 + 60) % 60];
-        return { key, ...ANIMALS[key] };
-      }
-
-      function applyLang(lang) {
-        currentLang = lang;
-        const t = I18N[lang];
-        document.getElementById("langJP").classList.toggle("active", lang === "JP");
-        document.getElementById("langEN").classList.toggle("active", lang === "EN");
-        ["uiPill","uiSubtitle","tabPersonal","tabCompat","lblBirth1","lblGender1","lblPersonA","lblPersonB","lblSummary","lblCareer","lblLove","lblCompatLove","lblCompatWork","lblCompatTip"].forEach(id => {
-          const key = id.replace(/^ui|^lbl|^tab/, "");
-          const mapKey = id === "uiPill" ? "pill" : id === "uiSubtitle" ? "subtitle" : id === "tabPersonal" ? "tabPersonal" : id === "tabCompat" ? "tabCompat" : id;
-          if (t[mapKey]) document.getElementById(id).textContent = t[mapKey];
-        });
-        document.getElementById("btnRunPersonal").textContent = t.btnPersonal;
-        document.getElementById("btnRunCompat").textContent = t.btnCompat;
-        document.getElementById("btnCopy1").textContent = t.copyBtn;
-        document.getElementById("btnCopy2").textContent = t.copyBtn;
-        document.querySelectorAll(".gender-btn").forEach(b => { b.textContent = t[b.dataset.g]; });
-        const p1y = Number(document.getElementById("p1Year").value) || 1985;
-        const p1m = Number(document.getElementById("p1Month").value) || 6;
-        const p1d = Number(document.getElementById("p1Day").value) || 15;
-        const ay = Number(document.getElementById("aYear").value) || 1985;
-        const am = Number(document.getElementById("aMonth").value) || 6;
-        const ad = Number(document.getElementById("aDay").value) || 15;
-        const by = Number(document.getElementById("bYear").value) || 1990;
-        const bm = Number(document.getElementById("bMonth").value) || 9;
-        const bd = Number(document.getElementById("bDay").value) || 20;
-        fillSelects("p1Year","p1Month","p1Day",p1y,p1m,p1d);
-        fillSelects("aYear","aMonth","aDay",ay,am,ad);
-        fillSelects("bYear","bMonth","bDay",by,bm,bd);
-        if (!document.getElementById("personalResult").classList.contains("hidden")) runPersonal();
-        if (!document.getElementById("compatResult").classList.contains("hidden")) runCompat();
-      }
-
-      function runPersonal() {
-        const y = Number(document.getElementById("p1Year").value);
-        const m = Number(document.getElementById("p1Month").value);
-        const d = Number(document.getElementById("p1Day").value);
-        const k = KYUSEI[calcKyusei(y, m, d)], z = calcZodiac(m, d), a = calcAnimal(y, m, d);
-        const t = I18N[currentLang], jp = currentLang === "JP";
-
-        document.getElementById("resBadges").innerHTML = `
-          <span class="badge">${jp ? k.jp : k.en}</span>
-          <span class="badge pink">${jp ? z.jp : z.en}</span>
-          <span class="badge lime">${jp ? a.key : a.en} (${a.group})</span>
-        `;
-        document.getElementById("resTitle").textContent = jp ? `${k.jp} × ${z.jp} × ${a.key}` : `${k.en} × ${z.en} × ${a.en}`;
-        document.getElementById("resSub").textContent = `Group: ${a.group} · ${t[p1Gender]}`;
-        document.getElementById("resCards").innerHTML = `
-          <div class="mini-box"><h3>LENS 1</h3><div class="val">${jp ? k.jp : k.en}</div><div class="pros-cons"><p><strong class="pro">${t.proLabel}</strong>${jp ? k.proJP : k.proEN}</p><p><strong class="con">${t.conLabel}</strong>${jp ? k.conJP : k.conEN}</p></div></div>
-          <div class="mini-box"><h3>LENS 2</h3><div class="val">${jp ? z.jp : z.en}</div><div class="pros-cons"><p><strong class="pro">${t.proLabel}</strong>${jp ? z.proJP : z.proEN}</p><p><strong class="con">${t.conLabel}</strong>${jp ? z.conJP : z.conEN}</p></div></div>
-          <div class="mini-box"><h3>LENS 3</h3><div class="val">${jp ? a.key : a.en} (${a.group})</div><div class="pros-cons"><p><strong class="pro">${t.proLabel}</strong>${jp ? a.proJP : a.proEN}</p><p><strong class="con">${t.conLabel}</strong>${jp ? a.conJP : a.conEN}</p></div></div>
-        `;
-        document.getElementById("resSummary").textContent = jp
-          ? `${k.jp}×${z.jp}×${a.key}（${a.group}）のバランス。短所を責めず環境を整えると流れが変わります。`
-          : `Your ${k.en} × ${z.en} × ${a.en} (${a.group}) reset: adjust your setup instead of forcing it.`;
-        document.getElementById("resCareer").textContent = jp ? k.careerJP : k.careerEN;
-        document.getElementById("resLove").textContent = jp ? a.loveJP : a.loveEN;
-        document.getElementById("personalResult").classList.remove("hidden");
-      }
-
-      function runCompat() {
-        const ay = Number(document.getElementById("aYear").value), am = Number(document.getElementById("aMonth").value), ad = Number(document.getElementById("aDay").value);
-        const by = Number(document.getElementById("bYear").value), bm = Number(document.getElementById("bMonth").value), bd = Number(document.getElementById("bDay").value);
-        const ak = calcKyusei(ay, am, ad), bk = calcKyusei(by, bm, bd);
-        const aa = calcAnimal(ay, am, ad), ba = calcAnimal(by, bm, bd);
-        const jp = currentLang === "JP";
-
-        let score = 74 + (aa.group === ba.group ? 15 : 8) + ((ak + bk) % 3 === 0 ? 5 : 0);
-        score = Math.min(98, Math.max(65, score));
-        document.getElementById("scoreRing").style.background = `conic-gradient(var(--cyan) 0deg, var(--magenta) ${Math.round(score * 3.6)}deg, rgba(255,255,255,0.1) ${Math.round(score * 3.6)}deg)`;
-        document.getElementById("scoreNum").textContent = `${score}%`;
-        document.getElementById("compatTitle").textContent = jp ? `${aa.key}（${aa.group}）× ${ba.key}（${ba.group}）` : `${aa.en} (${aa.group}) × ${ba.en} (${ba.group})`;
-        document.getElementById("compatSub").textContent = jp ? "3-in-1 相性スコア" : "3-in-1 Match Score";
-        document.getElementById("compatLoveText").textContent = jp ? `${aa.loveJP} ${ba.loveJP}` : `${aa.loveEN} ${ba.loveEN}`;
-        document.getElementById("compatWorkText").textContent = jp ? `${KYUSEI[ak].careerJP} / ${KYUSEI[bk].careerJP}` : `${KYUSEI[ak].careerEN} / ${KYUSEI[bk].careerEN}`;
-        document.getElementById("compatTipText").textContent = jp ? "テンポの違いを否定せず、役割を分けると伸びます。" : "Respect different pacing and split roles naturally.";
-        document.getElementById("compatResult").classList.remove("hidden");
-      }
-
-      function copySafe(text, msgId) {
-        const show = () => {
-          const el = document.getElementById(msgId);
-          el.textContent = I18N[currentLang].copied;
-          el.style.opacity = "1";
-          setTimeout(() => { el.style.opacity = "0"; }, 1800);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(show).catch(fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-        function fallbackCopy() {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand("copy"); } catch (_) {}
-          document.body.removeChild(ta);
-          show();
-        }
-      }
-
-      function setupGenders(rowId, setter) {
-        const row = document.getElementById(rowId);
-        row.querySelectorAll(".gender-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            row.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            setter(btn.dataset.g);
-          });
-        });
-      }
-
-      fillSelects("p1Year","p1Month","p1Day",1985,6,15);
-      fillSelects("aYear","aMonth","aDay",1985,6,15);
-      fillSelects("bYear","bMonth","bDay",1990,9,20);
-      setupGenders("p1GenderRow", g => (p1Gender = g));
-      setupGenders("aGenderRow", g => (aGender = g));
-      setupGenders("bGenderRow", g => (bGender = g));
-
-      document.getElementById("langJP").addEventListener("click", () => applyLang("JP"));
-      document.getElementById("langEN").addEventListener("click", () => applyLang("EN"));
-      document.getElementById("tabPersonal").addEventListener("click", () => {
-        document.getElementById("tabPersonal").classList.add("active");
-        document.getElementById("tabCompat").classList.remove("active");
-        document.getElementById("personalPanel").classList.remove("hidden");
-        document.getElementById("compatPanel").classList.add("hidden");
-        document.getElementById("compatResult").classList.add("hidden");
-      });
-      document.getElementById("tabCompat").addEventListener("click", () => {
-        document.getElementById("tabCompat").classList.add("active");
-        document.getElementById("tabPersonal").classList.remove("active");
-        document.getElementById("compatPanel").classList.remove("hidden");
-        document.getElementById("personalPanel").classList.add("hidden");
-        document.getElementById("personalResult").classList.add("hidden");
-      });
-      document.getElementById("btnRunPersonal").addEventListener("click", runPersonal);
-      document.getElementById("btnRunCompat").addEventListener("click", runCompat);
-      document.getElementById("btnCopy1").addEventListener("click", () => {
-        copySafe(`TRIPLE ORACLE\n${document.getElementById("resTitle").textContent}\n${document.getElementById("resSummary").textContent}`, "copyMsg1");
-      });?
-      document.getElementById("btnCopy2").addEventListener("click", () => {
-        copySafe(`TRIPLE ORACLE MATCH\n${document.getElementById("scoreNum").textContent} - ${document.getElementById("compatTitle").textContent}`, "copyMsg2");
-      });
-    })();
+    fillDate("pY", "pM", "pD", 1985, 6, 15);
+    fillDate("aY", "aM", "aD", 1985, 6, 15);
+    fillDate("bY", "bM", "bD", 1990, 9, 20);
   </script>
 </body>
 </html>
